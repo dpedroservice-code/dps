@@ -1,6 +1,6 @@
 /* =========================================================
-   D.PEDRO SOLUÇÕES — BASE DE DADOS (100 PRODUTOS)
-   Imagens: assets/1.png → assets/100.png
+   D.PEDRO SOLUÇÕES — BASE DE DADOS (79 REGISTOS BASE)
+   Imagens: placeholder explícito até validação/fotografia de cada artigo
    Estados: publicado | rascunho | partilhado
    ========================================================= */
 'use strict';
@@ -19,7 +19,7 @@
     { id: 'servicos',    name: 'Serviços Empresariais',    icon: 'fa-briefcase' }
   ];
 
-  /* Gerador de 100 produtos — distribui pelas 7 categorias */
+  /* Catálogo base: 79 registos distintos, sem repetir artigos para completar quotas. */
   const seedProducts = (() => {
     const base = [
       // 1-15 Informática
@@ -110,33 +110,22 @@
       { cat:'servicos', name:'Fornecimento Sob Medida',brand:'D.PEDRO',price:50000, promo:null,   stock:999, specs:'Sob consulta',            desc:'Fornecimento custom.' }
     ];
 
-    // Gera 100: repete base com variações até chegar a 100
-    const products = [];
-    let id = 1;
-    for (let i = 0; i < 100; i++) {
-      const src = base[i % base.length];
-      const cycle = Math.floor(i / base.length);
-      const suffix = cycle > 0 ? ` v${cycle + 1}` : '';
-      products.push({
-        id,
-        name: src.name + suffix,
-        category: src.cat,
-        brand: src.brand,
-        price: src.price,
-        promo: src.promo,
-        stock: src.stock,
-        warranty: '1 ano',
-        image: `assets/${id}.png`,
-        specs: src.specs,
-        description: src.desc,
-        status: 'publicado',          // publicado | rascunho | partilhado
-        shared: false,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      });
-      id++;
-    }
-    return products;
+    return base.map((src, index) => ({
+      id: index + 1,
+      name: src.name,
+      category: src.cat,
+      brand: src.brand,
+      price: src.price,
+      promo: src.promo,
+      stock: src.stock,
+      image: 'assets/product-placeholder.svg',
+      specs: src.specs,
+      description: src.desc,
+      status: 'publicado',
+      shared: false,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }));
   })();
 
   function loadProducts() {
@@ -144,7 +133,7 @@
       const raw = localStorage.getItem(STORAGE_PRODUCTS);
       if (raw) {
         const p = JSON.parse(raw);
-        if (Array.isArray(p) && p.length === 100) return p;
+        if (Array.isArray(p) && p.length === seedProducts.length) return p;
       }
     } catch (e) {}
     return JSON.parse(JSON.stringify(seedProducts));
