@@ -7,7 +7,9 @@
 - Mercado de atuação: Angola; atendimento digital e serviços mediante disponibilidade e localização.
 - Contactos comerciais: +244 946 299 834 / +244 959 777 301
 - E-mail comercial: dpedroservice@gmail.com
-- Website: https://dpsbusiness.netlify.app
+- Website principal: https://dpedrosolucoeslda.netlify.app
+- Repositório principal do website: https://github.com/dpedroservice-code/dps
+- Deploy de produção ligado à branch `main`; alterações desta entrega seguem pela branch de desenvolvimento e Deploy Preview.
 
 ## Estrutura funcional proposta
 1. Direção e Administração — estratégia, contratos, parcerias e supervisão.
