@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Catálogo de serviços, produtos e soluções da D.PEDRO SOLUÇÕES LDA em Angola.">
+<meta name="theme-color" content="#102b52">
+<title>Catálogo completo | D.PEDRO SOLUÇÕES LDA</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--navy:#102b52;--blue:#1769aa;--gold:#b99752;--ink:#182334;--muted:#617084;--paper:#f4f6f8;--line:#e1e6ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:16px max(5%,calc((100% - 1180px)/2));display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;color:#cbd5e1;font-size:.72rem;font-weight:500;letter-spacing:.12em}
+a{color:inherit}.hero{background:linear-gradient(110deg,#102b52,#1c4775);color:#fff;padding:58px max(5%,calc((100% - 1180px)/2))}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 12px}.hero p{max-width:760px;color:#e4ebf2}.wrap{max-width:1180px;margin:auto;padding:34px 5%}
+h2{color:var(--navy);margin:0 0 18px}.section{margin-bottom:42px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 6px 22px #102b520b}.card h3{color:var(--navy);margin:0 0 10px;font-size:1.08rem}.card ul{padding-left:20px;margin:0;color:#35445a}.card li{margin:5px 0}.pill{display:inline-block;border:1px solid #d7e0e9;border-radius:99px;padding:4px 10px;margin:4px;font-size:.85rem;background:#fff}.note{color:var(--muted);font-size:.92rem}.cta{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:20px;border-radius:12px}.btn{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:700;margin:6px 8px 0 0}.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}footer{text-align:center;padding:24px;background:#0b1e38;color:#dbe4ef;font-size:.9rem}
+@media(max-width:600px){.hero{padding-top:42px;padding-bottom:42px}.wrap{padding-top:25px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">D.PEDRO SOLUÇÕES<small>TECNOLOGIA • SEGURANÇA • ENERGIA • INTERIORES</small></div><a href="index.html">Voltar ao início</a></header>
+<section class="hero"><h1>Serviços, produtos e soluções</h1><p>Um catálogo organizado para residências, empresas e instituições. Peça uma avaliação e receba uma proposta adequada ao seu projeto.</p><a class="btn" href="https://wa.me/244946299834?text=Ol%C3%A1%2C%20pretendo%20solicitar%20um%20or%C3%A7amento%20D.PEDRO%20SOLU%C3%87%C3%95ES" target="_blank" rel="noopener">Pedir orçamento</a></section>
+<main class="wrap">
+<section class="section"><h2>Áreas de serviços</h2><p class="note">Os serviços são apresentados por departamento. Preços, prazos e disponibilidade são confirmados após análise do pedido.</p><div id="services" class="grid"><p>A carregar serviços…</p></div></section>
+<section class="section"><h2>Famílias de produtos</h2><p class="note" id="product-note">A carregar catálogo…</p><div id="products" class="grid"></div></section>
+<section class="section"><h2>Marcas e parceiros indicados</h2><div id="partners"></div><p class="note">A apresentação de marcas e parceiros deve respeitar os direitos de utilização e a relação comercial aplicável.</p></section>
+<section class="cta"><h2>Precisa de uma solução personalizada?</h2><p>Envie a descrição do serviço ou produto pretendido. A equipa confirma disponibilidade, especificações e orçamento.</p><a class="btn" href="https://wa.me/244946299834" target="_blank" rel="noopener">WhatsApp: +244 946 299 834</a><a class="btn secondary" href="mailto:dpedroservice@gmail.com">dpedroservice@gmail.com</a></section>
+</main>
+<footer>© D.PEDRO SOLUÇÕES LDA · Angola · +244 946 299 834 / +244 959 777 301</footer>
+<script>
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadCatalog(){
+  try{
+    const [s,p]=await Promise.all([fetch('./data/catalogo-servicos.json').then(r=>{if(!r.ok)throw Error('Serviços');return r.json()}),fetch('./data/catalogo-produtos.json').then(r=>{if(!r.ok)throw Error('Produtos');return r.json()})]);
+    document.getElementById('services').innerHTML=s.departments.map(d=>'<article class="card"><h3>'+escapeHTML(d.name)+'</h3><ul>'+d.services.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul></article>').join('');
+    const families=[...(p.existingCatalogCategories||[]).map(x=>({...x,availability:'catalogo-existente'})),...(p.additionalCatalogFamilies||[])];
+    document.getElementById('products').innerHTML=families.map(d=>'<article class="card"><h3>'+escapeHTML(d.name)+'</h3><ul>'+d.examples.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul><p class="note">'+(d.availability==='sob-consulta'?'Disponibilidade e preço sob consulta':'Artigos do catálogo operacional existente')+'</p></article>').join('');
+    document.getElementById('product-note').textContent=p.note;
+    document.getElementById('partners').innerHTML=(p.partnerBrands||[]).map(x=>'<span class="pill">'+escapeHTML(x)+'</span>').join('');
+  }catch(e){document.getElementById('services').innerHTML='<p>Não foi possível carregar o catálogo. Verifique a publicação dos ficheiros em /data.</p>';document.getElementById('products').innerHTML='';document.getElementById('product-note').textContent='Catálogo indisponível temporariamente.';}
+}
+loadCatalog();
+</script>
+</body></html>
