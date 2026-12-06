@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "company": "D.PEDRO SOLUÇÕES LDA",
+  "currency": "AOA",
+  "pricingPolicy": "Os serviços sem preço publicado são apresentados como orçamento sob consulta. Não assumir preço, prazo, garantia ou disponibilidade sem validação comercial.",
+  "departments": [
+    {
+      "id": "decoracao-interiores",
+      "name": "Decoração de interiores e design",
+      "services": [
+        "Projetos de decoração de salas de estar",
+        "Decoração de quartos e suítes",
+        "Design e decoração de cozinhas",
+        "Decoração de casas de banho e lavabos",
+        "Design de interiores para escritórios",
+        "Decoração de lojas e espaços comerciais",
+        "Decoração de restaurantes, cafés e pastelarias",
+        "Decoração de hotéis e alojamentos",
+        "Projetos de interiores em 3D e visualização",
+        "Consultoria de design e decoração",
+        "Aplicação de papel de parede",
+        "Instalação de painéis decorativos em PVC, MDF e madeira",
+        "Revestimentos decorativos de paredes",
+        "Tetos falsos, sancas e elementos em gesso cartonado",
+        "Projetos de iluminação decorativa e LED",
+        "Consultoria de cores e acabamentos",
+        "Fornecimento e instalação de cortinas, persianas e estores",
+        "Decoração de halls, corredores e receções",
+        "Otimização e organização de espaços pequenos",
+        "Home staging para valorização de imóveis"
+      ]
+    },
+    {
+      "id": "mobiliario-acabamentos",
+      "name": "Mobiliário, remodelação e acabamentos",
+      "services": [
+        "Móveis planejados e soluções por medida",
+        "Montagem e instalação de mobiliário",
+        "Remodelação e renovação de espaços interiores",
+        "Pintura interior e acabamentos",
+        "Aplicação de revestimentos e rodapés",
+        "Montagem de divisórias e soluções de arrumação"
+      ]
+    },
+    {
+      "id": "seguranca-eletronica",
+      "name": "Segurança eletrónica",
+      "services": [
+        "Venda e instalação de câmaras CCTV IP e analógicas",
+        "Instalação e configuração de sistemas Dahua e Hikvision",
+        "Instalação de DVR e NVR",
+        "Configuração de visualização remota por aplicação",
+        "Sistemas de alarme de intrusão",
+        "Controlo de acesso biométrico e RFID",
+        "Vídeo porteiros e intercomunicadores",
+        "Sensores de movimento e presença",
+        "Proteção perimetral e cerca elétrica",
+        "Deteção de incêndio e sensores de fumo",
+        "Manutenção preventiva e corretiva de sistemas de segurança"
+      ]
+    },
+    {
+      "id": "informatica-redes",
+      "name": "Informática, redes e suporte técnico",
+      "services": [
+        "Venda e fornecimento de computadores e periféricos",
+        "Montagem e manutenção de computadores",
+        "Instalação e configuração de impressoras",
+        "Instalação de redes estruturadas e cablagem",
+        "Configuração de routers, switches e pontos de acesso",
+        "Suporte técnico presencial e remoto",
+        "Manutenção de hardware e software",
+        "Instalação e configuração de sistemas operativos e aplicações",
+        "Consultoria informática para empresas"
+      ]
+    },
+    {
+      "id": "desenvolvimento-digital",
+      "name": "Desenvolvimento digital e software",
+      "services": [
+        "Criação de websites institucionais",
+        "Criação de lojas online",
+        "Desenvolvimento de aplicações web e móveis",
+        "Desenvolvimento e implementação de sistemas ERP",
+        "Implementação e suporte do Kanawa Soft ERP",
+        "Domínios, alojamento e publicação de websites",
+        "Manutenção e atualização de websites",
+        "Design gráfico e identidade visual",
+        "Gestão e criação de conteúdos para redes sociais"
+      ]
+    },
+    {
+      "id": "energia-eletricidade",
+      "name": "Energia, eletricidade e automação",
+      "services": [
+        "Instalações elétricas residenciais e comerciais",
+        "Instalação e manutenção de sistemas de energia solar",
+        "Dimensionamento de soluções solares sob consulta",
+        "Instalação de painéis, inversores e baterias",
+        "Manutenção e verificação de sistemas solares",
+        "Iluminação técnica e inteligente",
+        "Automação residencial e casa inteligente"
+      ]
+    },
+    {
+      "id": "grafica-audiovisual",
+      "name": "Gráfica, fotografia e audiovisual",
+      "services": [
+        "Impressão digital e materiais gráficos",
+        "Cartões de visita, flyers, banners e catálogos",
+        "Criação de logótipos e identidade visual",
+        "Fotografia e vídeo para eventos",
+        "Edição de fotografia e vídeo",
+        "Design de publicidade para redes sociais"
+      ]
+    },
+    {
+      "id": "importacao-comercio",
+      "name": "Importação, fornecimento e comércio",
+      "services": [
+        "Pesquisa e cotação de produtos internacionais",
+        "Apoio em compras e importação sob consulta",
+        "Fornecimento de equipamentos tecnológicos",
+        "Fornecimento de material elétrico e acessórios",
+        "Fornecimento de material de escritório e papelaria",
+        "Fornecimento de acessórios para telemóveis",
+        "Fornecimento de produtos e equipamentos por encomenda"
+      ]
+    },
+    {
+      "id": "formacao",
+      "name": "Formação e capacitação",
+      "services": [
+        "Formação em informática básica",
+        "Formação em ferramentas digitais e software",
+        "Capacitação técnica em redes e segurança eletrónica",
+        "Formação empresarial mediante calendário e disponibilidade"
+      ]
+    }
+  ]
+}
