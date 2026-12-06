@@ -4,8 +4,9 @@
 Um único painel para visão global da empresa, com módulos de departamentos, serviços, produtos, pedidos, clientes, stock, orçamentos, equipa, integrações e relatórios.
 
 ## Arquitetura proposta
-- DPS é a aplicação principal para loja e painel central.
-- dpedrosolucoes mantém o website institucional e encaminha para o painel central.
+- O repositório `dpedroservice-code/dps` é a origem do website principal `https://dpedrosolucoeslda.netlify.app/`, incluindo homepage, loja, catálogo e painel central.
+- O repositório `dpedroservice-code/dpedrosolucoes` é um website institucional separado e não é a origem do deploy de produção deste site.
+- O painel central e o catálogo completo devem ser mantidos no repositório DPS, sem duplicar a fonte de verdade.
 - Kanawa Soft ERP mantém as responsabilidades de ERP, stock/documentos e processos financeiros/fiscais que a API suportar.
 - O painel não deve duplicar funções fiscais/contabilísticas do ERP.
 
