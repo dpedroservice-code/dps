@@ -18,3 +18,10 @@ Repositório principal do website publicado em https://dpedrosolucoeslda.netlify
 
 ## Regras comerciais
 Não inventar preços, stock, garantias, certificações, prazos, credenciais de parceiros ou disponibilidade. Novas famílias de produtos permanecem sob consulta até validação.
+
+
+## Catálogo operacional e imagens
+- `assets/js/products.js`: a base contém 79 registos distintos; não completar listas repetindo produtos com sufixos artificiais.
+- Os registos de produto usam `assets/product-placeholder.svg` enquanto não existir fotografia própria verificada para cada artigo.
+- Os ficheiros `assets/1.png` a `assets/9.png` são legados e não devem ser associados automaticamente a artigos sem revisão visual.
+- Os preços e stocks que já constam da base são dados existentes do projeto e devem ser confirmados pela equipa antes de qualquer campanha ou encomenda.
