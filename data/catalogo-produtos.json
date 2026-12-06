@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "company": "D.PEDRO SOLUÇÕES LDA",
+  "currency": "AOA",
+  "note": "Este ficheiro organiza famílias de produtos e exemplos para catálogo. Não representa stock confirmado. Consultar o catálogo operacional existente em assets/js/products.js para os artigos, preços e quantidades atualmente configurados. Novos artigos permanecem sob consulta até confirmação de preço, marca, imagem e stock.",
+  "sourceOfTruth": "dps/assets/js/products.js",
+  "existingCatalogCategories": [
+    {
+      "id": "informatica",
+      "name": "Informática e redes",
+      "examples": [
+        "Computadores desktop e portáteis",
+        "Monitores, teclados e ratos",
+        "Impressoras e scanners",
+        "Servidores NAS",
+        "Routers, switches e access points",
+        "Cabos e acessórios de rede",
+        "UPS e licenças de software"
+      ]
+    },
+    {
+      "id": "grafica",
+      "name": "Gráfica e design",
+      "examples": [
+        "Cartões de visita",
+        "Flyers e papel timbrado",
+        "Banners e outdoors",
+        "Camisetas personalizadas",
+        "Catálogos comerciais",
+        "Serviços de impressão e edição"
+      ]
+    },
+    {
+      "id": "energia",
+      "name": "Energia solar e material elétrico",
+      "examples": [
+        "Painéis solares",
+        "Inversores",
+        "Baterias",
+        "Controladores MPPT",
+        "Estruturas e cabos solares",
+        "Disjuntores e quadros elétricos",
+        "Lâmpadas LED e kits solares"
+      ]
+    },
+    {
+      "id": "papelaria",
+      "name": "Papelaria e escritório",
+      "examples": [
+        "Papel A4 e cadernos",
+        "Canetas e material escolar",
+        "Pastas e organizadores",
+        "Toners e cartuchos",
+        "Calculadoras e acessórios"
+      ]
+    },
+    {
+      "id": "telecom",
+      "name": "Telecomunicações",
+      "examples": [
+        "Antenas e receptores",
+        "Routers 4G/5G",
+        "Cabos HDMI e USB-C",
+        "Carregadores",
+        "Auscultadores",
+        "Acessórios para telemóveis"
+      ]
+    },
+    {
+      "id": "rastreio",
+      "name": "Rastreamento e proteção",
+      "examples": [
+        "Rastreadores GPS",
+        "Soluções de gestão de frota",
+        "Cofres",
+        "Equipamentos de proteção individual",
+        "Kits de biossegurança"
+      ]
+    },
+    {
+      "id": "servicos",
+      "name": "Serviços empresariais",
+      "examples": [
+        "Consultoria TI",
+        "Instalação de segurança",
+        "Manutenção técnica",
+        "Redes estruturadas",
+        "Formação e assistência"
+      ]
+    }
+  ],
+  "additionalCatalogFamilies": [
+    {
+      "id": "cctv-seguranca",
+      "name": "CCTV e segurança eletrónica",
+      "availability": "sob-consulta",
+      "examples": [
+        "Câmaras IP e analógicas",
+        "Kits CCTV",
+        "DVR e NVR",
+        "Discos para videovigilância",
+        "Alarmes e sensores",
+        "Controlo de acesso",
+        "Vídeo porteiros",
+        "Acessórios de instalação"
+      ],
+      "brands": [
+        "Dahua",
+        "Hikvision"
+      ]
+    },
+    {
+      "id": "decoracao-interiores",
+      "name": "Decoração e interiores",
+      "availability": "sob-consulta",
+      "examples": [
+        "Papel de parede",
+        "Painéis decorativos PVC/MDF/madeira",
+        "Revestimentos de parede",
+        "Sancas e elementos decorativos",
+        "Luminárias e fitas LED",
+        "Cortinas e persianas",
+        "Acessórios de decoração"
+      ]
+    },
+    {
+      "id": "mobiliario",
+      "name": "Mobiliário e organização",
+      "availability": "sob-consulta",
+      "examples": [
+        "Móveis planejados por medida",
+        "Mobiliário de sala e quarto",
+        "Mobiliário de escritório",
+        "Soluções de arrumação",
+        "Mobiliário comercial"
+      ]
+    },
+    {
+      "id": "casa-inteligente",
+      "name": "Casa inteligente e automação",
+      "availability": "sob-consulta",
+      "examples": [
+        "Lâmpadas inteligentes",
+        "Interruptores inteligentes",
+        "Sensores e automatismos",
+        "Controladores e hubs",
+        "Videoporteiros conectados"
+      ]
+    },
+    {
+      "id": "eletrica-instalacao",
+      "name": "Material elétrico",
+      "availability": "sob-consulta",
+      "examples": [
+        "Cabos e condutores",
+        "Disjuntores e proteções",
+        "Quadros elétricos",
+        "Tomadas e interruptores",
+        "Iluminação técnica"
+      ]
+    },
+    {
+      "id": "cosmeticos",
+      "name": "Cosméticos e cuidados pessoais",
+      "availability": "sob-consulta",
+      "examples": [
+        "Produtos de higiene e cuidados pessoais",
+        "Acessórios de beleza",
+        "Kits de cuidados pessoais"
+      ]
+    },
+    {
+      "id": "importados",
+      "name": "Produtos por encomenda e importação",
+      "availability": "sob-consulta",
+      "examples": [
+        "Equipamentos e acessórios solicitados pelo cliente",
+        "Compras internacionais mediante cotação",
+        "Fornecimento por encomenda"
+      ]
+    }
+  ],
+  "partnerBrands": [
+    "Dahua",
+    "Hikvision",
+    "Ponto Mil",
+    "Nova Extra",
+    "Futuro Inteligente",
+    "Nossa Casa"
+  ],
+  "productPublicationRules": [
+    "Não publicar preços ou stock sem confirmação comercial.",
+    "Não criar marcas, modelos, imagens ou garantias fictícias.",
+    "Artigos sob consulta devem mostrar 'Peça cotação'.",
+    "Confirmar disponibilidade, prazo e condições antes de aceitar encomendas."
+  ]
+}
