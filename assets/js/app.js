@@ -69,7 +69,7 @@
     return `
       <div class="product-card">
         <div class="product-image" onclick="openDetail(${p.id})">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='assets/1.png'">
+          <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'">
           ${hasPromo ? '<span class="product-badge promo">PROMO</span>' : ''}
           ${!inStock ? '<span class="product-badge out">ESGOTADO</span>' : ''}
         </div>
@@ -136,7 +136,7 @@
     document.getElementById('productDetail').innerHTML = `
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
         <div style="border-radius:1rem;overflow:hidden;aspect-ratio:1;background:var(--bg);">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='assets/1.png'">
+          <img src="${p.image}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'">
         </div>
         <div>
           <div style="color:var(--primary);font-weight:600;font-size:.85rem;text-transform:uppercase;margin-bottom:.8rem;">${catName}</div>
