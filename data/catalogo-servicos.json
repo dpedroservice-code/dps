@@ -28,7 +28,8 @@
         "Decoração de halls, corredores e receções",
         "Otimização e organização de espaços pequenos",
         "Home staging para valorização de imóveis"
-      ]
+      ],
+      "description": "Planeamento estético e funcional de ambientes residenciais e comerciais, incluindo acabamentos, iluminação, revestimentos e organização do espaço."
     },
     {
       "id": "mobiliario-acabamentos",
@@ -40,7 +41,8 @@
         "Pintura interior e acabamentos",
         "Aplicação de revestimentos e rodapés",
         "Montagem de divisórias e soluções de arrumação"
-      ]
+      ],
+      "description": "Soluções de mobiliário, montagem e renovação de interiores, ajustadas às dimensões, utilização e necessidades do espaço."
     },
     {
       "id": "seguranca-eletronica",
@@ -57,7 +59,8 @@
         "Proteção perimetral e cerca elétrica",
         "Deteção de incêndio e sensores de fumo",
         "Manutenção preventiva e corretiva de sistemas de segurança"
-      ]
+      ],
+      "description": "Conceção, fornecimento, instalação e manutenção de sistemas de videovigilância, alarmes e controlo de acesso."
     },
     {
       "id": "informatica-redes",
@@ -72,7 +75,8 @@
         "Manutenção de hardware e software",
         "Instalação e configuração de sistemas operativos e aplicações",
         "Consultoria informática para empresas"
-      ]
+      ],
+      "description": "Equipamentos, instalação, configuração e assistência técnica para computadores, periféricos e redes de comunicação."
     },
     {
       "id": "desenvolvimento-digital",
@@ -87,7 +91,8 @@
         "Manutenção e atualização de websites",
         "Design gráfico e identidade visual",
         "Gestão e criação de conteúdos para redes sociais"
-      ]
+      ],
+      "description": "Criação e manutenção de plataformas digitais, websites, lojas online, aplicações e soluções de gestão empresarial."
     },
     {
       "id": "energia-eletricidade",
@@ -100,7 +105,8 @@
         "Manutenção e verificação de sistemas solares",
         "Iluminação técnica e inteligente",
         "Automação residencial e casa inteligente"
-      ]
+      ],
+      "description": "Instalações e soluções de energia elétrica e solar, com avaliação técnica dos equipamentos e necessidades do local."
     },
     {
       "id": "grafica-audiovisual",
@@ -112,7 +118,8 @@
         "Fotografia e vídeo para eventos",
         "Edição de fotografia e vídeo",
         "Design de publicidade para redes sociais"
-      ]
+      ],
+      "description": "Produção de materiais gráficos e conteúdos visuais para comunicação, divulgação de marcas e cobertura de eventos."
     },
     {
       "id": "importacao-comercio",
@@ -125,7 +132,8 @@
         "Fornecimento de material de escritório e papelaria",
         "Fornecimento de acessórios para telemóveis",
         "Fornecimento de produtos e equipamentos por encomenda"
-      ]
+      ],
+      "description": "Pesquisa, cotação e fornecimento de equipamentos e materiais, incluindo pedidos específicos sujeitos a confirmação."
     },
     {
       "id": "formacao",
@@ -135,7 +143,8 @@
         "Formação em ferramentas digitais e software",
         "Capacitação técnica em redes e segurança eletrónica",
         "Formação empresarial mediante calendário e disponibilidade"
-      ]
+      ],
+      "description": "Capacitação prática em informática, ferramentas digitais, redes e segurança eletrónica, conforme calendário disponível."
     }
   ]
 }
