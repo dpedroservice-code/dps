@@ -11,7 +11,7 @@
     if (slides.length !== 5) return;
     let activeIndex = 0;
     let timer = null;
-    const intervalMs = 25000;
+    const intervalMs = 10000;
     const show = (index) => {
       activeIndex = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
