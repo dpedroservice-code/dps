@@ -210,63 +210,30 @@
 
 <!-- PÁGINAS SPA -->
 <div id="page-inicio" class="page active">
-<section class="home-carousel-section" aria-label="Destaques da D.PEDRO SOLUÇÕES">
-        <div class="home-carousel" data-home-carousel aria-roledescription="carrossel">
-            <div class="home-carousel-track">
-                <article class="home-carousel-slide is-active" data-carousel-slide aria-hidden="false">
-                    <img src="assets/catalogo/produtos/cctv-seguranca.svg" alt="Ilustração de câmaras e segurança eletrónica" width="800" height="600" fetchpriority="high">
-                    <div class="home-carousel-caption"><span>Segurança eletrónica</span><h2>Proteja os seus espaços com soluções CCTV</h2><a href="catalogo-completo.html" class="btn btn-success">Conhecer serviços</a></div>
-                </article>
-                <article class="home-carousel-slide" data-carousel-slide aria-hidden="true">
-                    <img src="assets/catalogo/produtos/informatica.svg" alt="Ilustração de informática e redes" width="800" height="600">
-                    <div class="home-carousel-caption"><span>Informática e redes</span><h2>Tecnologia para trabalhar e crescer</h2><a href="catalogo-completo.html" class="btn btn-success">Ver soluções</a></div>
-                </article>
-                <article class="home-carousel-slide" data-carousel-slide aria-hidden="true">
-                    <img src="assets/catalogo/produtos/energia.svg" alt="Ilustração de energia solar e material elétrico" width="800" height="600">
-                    <div class="home-carousel-caption"><span>Energia e eletricidade</span><h2>Soluções de energia para casas e empresas</h2><a href="catalogo-completo.html" class="btn btn-success">Explorar área</a></div>
-                </article>
-                <article class="home-carousel-slide" data-carousel-slide aria-hidden="true">
-                    <img src="assets/catalogo/produtos/decoracao-interiores.svg" alt="Ilustração de decoração e interiores" width="800" height="600">
-                    <div class="home-carousel-caption"><span>Decoração e interiores</span><h2>Valorize os seus espaços com criatividade</h2><a href="catalogo-completo.html" class="btn btn-success">Ver serviços</a></div>
-                </article>
-                <article class="home-carousel-slide" data-carousel-slide aria-hidden="true">
-                    <img src="assets/catalogo/produtos/casa-inteligente.svg" alt="Ilustração de casa inteligente e automação" width="800" height="600">
-                    <div class="home-carousel-caption"><span>Automação e tecnologia</span><h2>Mais controlo, conforto e conectividade</h2><a href="catalogo-completo.html" class="btn btn-success">Saber mais</a></div>
-                </article>
+<section class="home-hero" aria-labelledby="home-hero-title">
+    <div class="home-hero-glow home-hero-glow-one" aria-hidden="true"></div>
+    <div class="home-hero-glow home-hero-glow-two" aria-hidden="true"></div>
+    <div class="home-hero-inner">
+        <div class="home-hero-copy">
+            <div class="home-hero-eyebrow"><span aria-hidden="true">🏢</span> Empresa angolana · Soluções para casas e empresas</div>
+            <h1 id="home-hero-title">Tecnologia, <span>Segurança</span>, Energia <em>&amp; Decoração de Interiores</em></h1>
+            <p>Serviços para residências e empresas: decoração e projetos 3D, segurança eletrónica, informática, redes, desenvolvimento digital, eletricidade e energia solar. Conheça também o <strong>Kanawa Soft ERP</strong>.</p>
+            <div class="home-hero-actions">
+                <a href="catalogo-completo.html" class="btn btn-success btn-lg"><i class="fas fa-book-open" aria-hidden="true"></i> Todos os serviços e produtos</a>
+                <button onclick="navigate('loja')" class="btn btn-outline-light btn-lg"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Ver Loja</button>
+                <button onclick="navigate('erp')" class="btn btn-warning btn-lg"><i class="fas fa-desktop" aria-hidden="true"></i> Kanawa Soft ERP</button>
+                <button onclick="AI.toggle()" class="btn btn-primary btn-lg"><i class="fas fa-robot" aria-hidden="true"></i> Perguntar à IA</button>
             </div>
-            <button class="home-carousel-arrow previous" type="button" data-carousel-prev aria-label="Imagem anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-            <button class="home-carousel-arrow next" type="button" data-carousel-next aria-label="Imagem seguinte"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-            <div class="home-carousel-controls" aria-label="Selecionar imagem">
-                <button type="button" data-carousel-dot class="is-active" aria-label="Mostrar imagem 1" aria-current="true"></button>
-                <button type="button" data-carousel-dot aria-label="Mostrar imagem 2"></button>
-                <button type="button" data-carousel-dot aria-label="Mostrar imagem 3"></button>
-                <button type="button" data-carousel-dot aria-label="Mostrar imagem 4"></button>
-                <button type="button" data-carousel-dot aria-label="Mostrar imagem 5"></button>
-            </div>
-            <p class="home-carousel-timing">5 cartões · formato 4:3 · mudança automática a cada 10 segundos</p>
+            <div class="home-hero-trust"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Luanda, Angola <span>•</span> Atendimento a residências e empresas</div>
         </div>
-    </section>
-
-    <section style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:4rem 5%;position:relative;overflow:hidden;">
-        <div style="position:absolute;inset:0;background:url('assets/1.png') center/cover;opacity:0.15;"></div>
-        <div style="position:relative;z-index:1;max-width:700px;animation:fadeUp .8s;">
-            <div style="background:rgba(255,255,255,.15);padding:.4rem 1.2rem;border-radius:40px;display:inline-block;font-size:.85rem;margin-bottom:1rem;border:1px solid rgba(255,255,255,.2);">
-                🏢 Empresa angolana · Soluções para casas e empresas
-            </div>
-            <h1 style="font-size:3rem;font-weight:800;line-height:1.1;margin-bottom:1rem;">
-                Tecnologia, <span style="color:#fbbf24">Segurança</span>, Energia<br>& Decoração de Interiores
-            </h1>
-            <p style="font-size:1.15rem;opacity:.9;margin-bottom:2rem;">
-                Serviços para residências e empresas: decoração e projetos 3D, segurança eletrónica, informática, redes, desenvolvimento digital, eletricidade e energia solar. Conheça também o <strong>Kanawa Soft ERP</strong>.
-            </p>
-            <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-                <a href="catalogo-completo.html" class="btn btn-success btn-lg"><i class="fas fa-book-open"></i> Todos os serviços e produtos</a>
-                <button onclick="navigate('loja')" class="btn btn-success btn-lg"><i class="fas fa-shopping-bag"></i> Ver Loja</button>
-                <button onclick="navigate('erp')" class="btn btn-warning btn-lg"><i class="fas fa-desktop"></i> KanawaSoft ERP</button>
-                <button onclick="AI.toggle()" class="btn btn-primary btn-lg"><i class="fas fa-robot"></i> Perguntar à IA</button>
-            </div>
+        <div class="home-hero-areas" aria-label="Principais áreas de atuação">
+            <div class="home-hero-area"><span class="home-hero-icon"><i class="fas fa-couch" aria-hidden="true"></i></span><span><strong>Interiores &amp; projetos 3D</strong><small>Espaços funcionais e personalizados</small></span></div>
+            <div class="home-hero-area"><span class="home-hero-icon"><i class="fas fa-video" aria-hidden="true"></i></span><span><strong>Segurança eletrónica</strong><small>CCTV, alarmes e controlo de acesso</small></span></div>
+            <div class="home-hero-area"><span class="home-hero-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></span><span><strong>Informática &amp; redes</strong><small>Equipamentos, instalação e suporte</small></span></div>
+            <div class="home-hero-area"><span class="home-hero-icon"><i class="fas fa-solar-panel" aria-hidden="true"></i></span><span><strong>Eletricidade &amp; energia solar</strong><small>Instalações e soluções energéticas</small></span></div>
         </div>
-    </section>
+    </div>
+</section>
 
     <style>
         @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
@@ -436,7 +403,7 @@
 <script src="assets/js/ai-assistant.js"></script>
 <script src="assets/js/nav-responsive.js"></script>
 <script src="assets/js/app.js"></script>
-<script src="assets/js/home-carousel.js" defer></script>
+
 <script src="assets/js/pwa.js"></script>
 <script>
 function buyLicense(plano, valor) {
