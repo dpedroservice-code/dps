@@ -52,7 +52,7 @@ function renderProducts(){
 async function loadCatalog(){
   try{
     const [s,p]=await Promise.all([fetch('./data/catalogo-servicos.json').then(r=>{if(!r.ok)throw Error('Serviços');return r.json()}),fetch('./data/catalogo-produtos.json').then(r=>{if(!r.ok)throw Error('Produtos');return r.json()})]);
-    allServices=s.departments.flatMap(d=>d.services.map(name=>({name,department:d.name,departmentId:d.id,description:d.description})));
+    allServices=s.departments.flatMap(d=>d.services.map(service=>({name:typeof service==='string'?service:service.name,image:typeof service==='string'?'':service.image,department:d.name,departmentId:d.id,description:(typeof service==='string'?'':service.description)||d.description})));
     allFamilies=[...(p.existingCatalogCategories||[]).map(x=>({...x,availability:'catalogo-existente'})),...(p.additionalCatalogFamilies||[])];
     document.getElementById('department-filter').innerHTML='<option value="">Todos os departamentos</option>'+s.departments.map(d=>'<option value="'+escapeHTML(d.id)+'">'+escapeHTML(d.name)+'</option>').join('');
     document.getElementById('service-search').addEventListener('input',renderServices);
