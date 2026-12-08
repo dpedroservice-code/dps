@@ -16,7 +16,8 @@
         "Routers, switches e access points",
         "Cabos e acessórios de rede",
         "UPS e licenças de software"
-      ]
+      ],
+      "description": "Equipamentos e acessórios para trabalho, estudo, produtividade e infraestrutura de redes, incluindo computadores, impressão e conectividade."
     },
     {
       "id": "grafica",
@@ -28,7 +29,8 @@
         "Camisetas personalizadas",
         "Catálogos comerciais",
         "Serviços de impressão e edição"
-      ]
+      ],
+      "description": "Materiais de comunicação visual e serviços de impressão para empresas, eventos, divulgação e identidade de marca."
     },
     {
       "id": "energia",
@@ -41,7 +43,8 @@
         "Estruturas e cabos solares",
         "Disjuntores e quadros elétricos",
         "Lâmpadas LED e kits solares"
-      ]
+      ],
+      "description": "Componentes e acessórios para sistemas solares e instalações elétricas. A compatibilidade deve ser confirmada antes da compra."
     },
     {
       "id": "papelaria",
@@ -52,7 +55,8 @@
         "Pastas e organizadores",
         "Toners e cartuchos",
         "Calculadoras e acessórios"
-      ]
+      ],
+      "description": "Artigos de escritório, material escolar, consumíveis de impressão e soluções de organização para o dia a dia."
     },
     {
       "id": "telecom",
@@ -64,7 +68,8 @@
         "Carregadores",
         "Auscultadores",
         "Acessórios para telemóveis"
-      ]
+      ],
+      "description": "Equipamentos e acessórios de conectividade, comunicação e utilização de dispositivos móveis."
     },
     {
       "id": "rastreio",
@@ -75,7 +80,8 @@
         "Cofres",
         "Equipamentos de proteção individual",
         "Kits de biossegurança"
-      ]
+      ],
+      "description": "Equipamentos e soluções de localização, proteção e apoio à gestão de veículos, instalações e segurança no trabalho."
     },
     {
       "id": "servicos",
@@ -86,7 +92,8 @@
         "Manutenção técnica",
         "Redes estruturadas",
         "Formação e assistência"
-      ]
+      ],
+      "description": "Serviços técnicos e empresariais apresentados nesta área para facilitar a consulta e o pedido de proposta."
     }
   ],
   "additionalCatalogFamilies": [
@@ -107,7 +114,8 @@
       "brands": [
         "Dahua",
         "Hikvision"
-      ]
+      ],
+      "description": "Equipamentos para videovigilância e proteção eletrónica, incluindo câmaras, gravadores, alarmes e controlo de acesso."
     },
     {
       "id": "decoracao-interiores",
@@ -121,7 +129,8 @@
         "Luminárias e fitas LED",
         "Cortinas e persianas",
         "Acessórios de decoração"
-      ]
+      ],
+      "description": "Elementos decorativos e revestimentos para personalizar e valorizar espaços residenciais e comerciais."
     },
     {
       "id": "mobiliario",
@@ -133,7 +142,8 @@
         "Mobiliário de escritório",
         "Soluções de arrumação",
         "Mobiliário comercial"
-      ]
+      ],
+      "description": "Mobiliário e soluções de arrumação para casas, escritórios e estabelecimentos comerciais."
     },
     {
       "id": "casa-inteligente",
@@ -145,7 +155,8 @@
         "Sensores e automatismos",
         "Controladores e hubs",
         "Videoporteiros conectados"
-      ]
+      ],
+      "description": "Dispositivos e componentes para automatização e controlo inteligente de iluminação, acessos e equipamentos."
     },
     {
       "id": "eletrica-instalacao",
@@ -157,7 +168,8 @@
         "Quadros elétricos",
         "Tomadas e interruptores",
         "Iluminação técnica"
-      ]
+      ],
+      "description": "Materiais e componentes para instalações elétricas, proteção de circuitos e iluminação."
     },
     {
       "id": "cosmeticos",
@@ -167,7 +179,8 @@
         "Produtos de higiene e cuidados pessoais",
         "Acessórios de beleza",
         "Kits de cuidados pessoais"
-      ]
+      ],
+      "description": "Produtos de higiene, beleza e cuidados pessoais, sujeitos à confirmação de marca e disponibilidade."
     },
     {
       "id": "importados",
@@ -177,7 +190,8 @@
         "Equipamentos e acessórios solicitados pelo cliente",
         "Compras internacionais mediante cotação",
         "Fornecimento por encomenda"
-      ]
+      ],
+      "description": "Artigos específicos e equipamentos por encomenda, mediante pesquisa, cotação e confirmação das condições de fornecimento."
     }
   ],
   "partnerBrands": [
