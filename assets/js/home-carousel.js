@@ -28,12 +28,18 @@
       const incoming = slides[targetIndex];
 
       slides.forEach(slide => {
-        slide.classList.remove('is-active', 'is-exiting-left', 'is-exiting-right', 'is-entering-left');
-        slide.classList.add('is-resetting');
+        if (slide === outgoing) {
+          slide.classList.remove('is-exiting-left', 'is-exiting-right', 'is-entering-left');
+          slide.classList.add('is-active');
+        } else {
+          slide.classList.remove('is-active', 'is-exiting-left', 'is-exiting-right', 'is-entering-left');
+          slide.classList.add('is-resetting');
+        }
       });
       void carousel.offsetWidth;
       slides.forEach(slide => slide.classList.remove('is-resetting'));
 
+      outgoing.classList.remove('is-active');
       outgoing.classList.add(direction < 0 ? 'is-exiting-right' : 'is-exiting-left');
       if (direction < 0) incoming.classList.add('is-entering-left');
       void carousel.offsetWidth;
