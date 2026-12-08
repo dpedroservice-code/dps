@@ -880,3 +880,59 @@ footer {
   .site-nav .nav-cart { width:100%; justify-content:center; }
   .nav-toggle { display:inline-flex; margin-left:auto; }
 }
+
+
+/* =========================================================
+   HOME 2026 — layout híbrido institucional + Bento
+   ========================================================= */
+:root{--dps-navy:#071324;--dps-blue:#0b2545;--dps-yellow:#facc15;--dps-green:#16a34a}
+.site-topbar{display:none}
+.site-nav{position:sticky;top:0;background:#fff!important;color:#0f172a;padding:12px clamp(16px,4vw,64px);min-height:82px;box-shadow:0 5px 22px rgba(7,19,36,.08);border-bottom:1px solid #e8edf3;z-index:1005}
+.site-nav .logo-text{color:#0b2545;font-size:1.25rem;font-weight:850;letter-spacing:-.04em}
+.site-nav .logo-text small{font-size:.55rem;letter-spacing:.05em}
+.site-nav .nav-menu>li>a{color:#0f172a;font-weight:650;border-radius:10px}
+.site-nav .nav-menu>li>a:hover,.site-nav .nav-menu>li>a.active{background:#fff7d6;color:#0b2545}
+.site-nav .nav-cart{background:#facc15;color:#071324;border:0;border-radius:999px;padding:10px 16px;font-weight:800}
+.home-hero-reference{isolation:isolate;position:relative;overflow:hidden;border-radius:24px;min-height:470px;margin:18px auto 26px;width:min(96%,1480px);padding:0;background:#071324;color:#fff;box-shadow:0 22px 50px rgba(7,19,36,.18)}
+.home-hero-photo{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,19,36,.98) 0%,rgba(7,19,36,.91) 37%,rgba(7,19,36,.25) 100%),linear-gradient(0deg,rgba(7,19,36,.75),transparent 58%),url('assets/2.png') center/cover no-repeat}
+.home-hero-reference:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 76% 20%,rgba(250,204,21,.16),transparent 28%)}
+.home-hero-content{max-width:1240px;margin:auto;padding:44px clamp(22px,4vw,60px) 22px}
+.home-hero-eyebrow{display:inline-flex;align-items:center;gap:9px;background:rgba(7,19,36,.68);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 15px;color:#fff;font-size:13px;font-weight:700}
+.home-hero-reference h1{font-size:clamp(2.6rem,5.2vw,4.8rem);line-height:1.02;letter-spacing:-.055em;color:#fff;margin:22px 0 4px;font-weight:900}
+.home-hero-reference h2{font-size:clamp(1.1rem,2.3vw,1.65rem);color:#fff;margin:0 0 12px;font-weight:750}
+.home-hero-reference p{max-width:640px;color:#e2e8f0;font-size:1rem;margin:0 0 20px}
+.home-hero-reference .home-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px}
+.home-hero-reference .btn-warning{background:#facc15;color:#071324;border:1px solid #facc15}
+.home-hero-reference .btn-outline-light{border:1px solid rgba(255,255,255,.7);color:#fff;background:rgba(255,255,255,.07)}
+.home-hero-glass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-hero-glass>div{min-height:66px;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.23);border-radius:14px;backdrop-filter:blur(12px);color:#fff}
+.home-hero-glass i{font-size:1.35rem;color:#facc15}.home-hero-glass strong{font-size:.95rem}
+.home-section{padding-top:28px;padding-bottom:28px}
+.home-bento-reference{grid-template-columns:1.25fr .85fr .95fr 1fr;grid-template-rows:310px;gap:14px}
+.home-bento-reference .home-bento-card{min-height:310px;border-radius:17px;position:relative;overflow:hidden;background:#0b2545}
+.home-bento-reference .home-bento-card img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .5s}
+.home-bento-reference .home-bento-card:hover img{transform:scale(1.055)}
+.home-bento-reference .bento-interiores{grid-column:auto}
+.home-bento-reference .bento-seguranca{background:#0b2545}
+.home-bento-reference .bento-energia{background:#ecfdf5}
+.home-bento-reference .bento-copy{position:absolute;inset:auto 0 0;padding:22px 18px 18px;color:#fff;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.home-bento-reference .bento-copy small{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;opacity:.85}
+.home-bento-reference .bento-copy strong{font-size:clamp(1rem,1.5vw,1.35rem);font-weight:850;line-height:1.15}
+.home-bento-reference .bento-copy>span{font-size:.82rem;max-width:300px;color:rgba(255,255,255,.88)}
+.home-bento-reference .bento-copy b{margin-top:8px;background:#facc15;color:#071324;border-radius:999px;padding:8px 15px;font-size:.78rem}
+.home-bento-reference .bento-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,27,.9),rgba(4,13,27,.02) 78%);z-index:1}
+.home-bento-reference .bento-energia .bento-copy{color:#064e3b}.home-bento-reference .bento-energia .bento-copy>span{color:#065f46}.home-bento-reference .bento-energia .bento-shade{background:linear-gradient(0deg,rgba(4,50,35,.82),transparent 78%)}
+.partner-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:18px;border:1px solid #e2e8f0;border-radius:13px;overflow:hidden;background:#fff}
+.partner-strip span{display:flex;align-items:center;justify-content:center;min-height:66px;padding:10px;text-align:center;color:#0b2545;font-size:clamp(.75rem,1.2vw,1rem);font-weight:850;border-right:1px solid #e2e8f0}
+.partner-strip span:last-child{border:0}.partner-disclaimer{text-align:center;color:#64748b;font-size:.75rem;margin:9px 0 0}
+.partner-disclaimer i{margin-right:5px}
+#featuredProducts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quick-cart-bar{position:fixed;z-index:1004;bottom:12px;left:50%;transform:translateX(-50%);width:min(96%,1120px);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:rgba(255,255,255,.96);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 40px rgba(7,19,36,.2);backdrop-filter:blur(16px)}
+.quick-cart-open,.quick-cart-checkout{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
+.quick-cart-open{background:#0b2545;color:#fff}.quick-cart-open .cart-count{display:inline-flex;margin-left:8px;background:#facc15;color:#071324;border-radius:99px;min-width:22px;height:22px;align-items:center;justify-content:center}
+.quick-cart-checkout{background:#16a34a;color:#fff}.quick-cart-hint{font-size:.84rem;color:#64748b}
+body{padding-bottom:78px}
+@media(max-width:1050px){.home-bento-reference{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,280px)}.home-bento-reference .home-bento-card{min-height:280px}#featuredProducts{grid-template-columns:repeat(3,minmax(0,1fr))}.partner-strip{grid-template-columns:repeat(3,1fr)}.partner-strip span:nth-child(3){border-right:0}}
+@media(max-width:767px){.site-nav{padding:10px 16px}.home-hero-reference{width:calc(100% - 20px);margin:10px auto 18px;min-height:0;border-radius:18px}.home-hero-content{padding:28px 18px 16px}.home-hero-photo{background:linear-gradient(90deg,rgba(7,19,36,.96),rgba(7,19,36,.74)),url('assets/2.png') center/cover no-repeat}.home-hero-reference h1{font-size:2.55rem}.home-hero-reference p{font-size:.9rem}.home-hero-glass{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-hero-glass>div{min-height:58px;padding:9px}.home-hero-glass strong{font-size:.8rem}.home-bento-reference{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,220px);gap:9px}.home-bento-reference .home-bento-card{min-height:220px}.home-bento-reference .bento-copy{padding:12px}.home-bento-reference .bento-copy>span{font-size:.7rem}.home-bento-reference .bento-copy strong{font-size:.95rem}.partner-strip{grid-template-columns:repeat(2,1fr)}.partner-strip span{min-height:54px;border-bottom:1px solid #e2e8f0}.partner-strip span:nth-child(2n){border-right:0}#featuredProducts{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-cart-bar{bottom:6px;width:calc(100% - 12px);padding:8px;gap:7px}.quick-cart-hint{display:none}.quick-cart-open,.quick-cart-checkout{padding:10px 11px;font-size:.78rem}body{padding-bottom:70px}}
+@media(max-width:420px){.home-bento-reference{grid-template-columns:1fr;grid-template-rows:repeat(4,220px)}#featuredProducts{grid-template-columns:1fr}.home-hero-reference .home-hero-actions .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.home-bento-reference img{transition:none}}
