@@ -3,8 +3,7 @@
    Hero, áreas de atuação, parceiros, produtos e carrinho rápido
    ========================================================= */
 
-HOME 2026 — layout híbrido institucional + Bento
-   ========================================================= */
+/* 1. Identidade visual e navegação */
 :root {
   --dps-navy:#071324;
   --dps-blue:#0b2545;
@@ -52,6 +51,7 @@ HOME 2026 — layout híbrido institucional + Bento
   padding:10px 16px;
   font-weight:800
 }
+/* 2. Hero principal */
 .home-hero-reference {
   isolation:isolate;
   position:relative;
@@ -156,6 +156,7 @@ HOME 2026 — layout híbrido institucional + Bento
 .home-hero-glass strong {
   font-size:.95rem
 }
+/* 3. Secções e grelha Bento */
 .home-section {
   padding-top:28px;
   padding-bottom:28px
@@ -242,6 +243,7 @@ HOME 2026 — layout híbrido institucional + Bento
 .home-bento-reference .bento-energia .bento-shade {
   background:linear-gradient(0deg,rgba(4,50,35,.82),transparent 78%)
 }
+/* 4. Marcas e parceiros */
 .partner-strip {
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));
@@ -278,6 +280,7 @@ HOME 2026 — layout híbrido institucional + Bento
 #featuredProducts {
   grid-template-columns:repeat(4,minmax(0,1fr))
 }
+/* 5. Barra fixa do carrinho */
 .quick-cart-bar {
   position:fixed;
   z-index:1004;
@@ -329,6 +332,7 @@ HOME 2026 — layout híbrido institucional + Bento
 body {
   padding-bottom:78px
 }
+/* 6. Layout tablet */
 @media(max-width:1050px) {
   .home-bento-reference {
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -347,6 +351,7 @@ body {
     border-right:0
   }
 }
+/* 7. Layout mobile */
 @media(max-width:767px) {
   .site-nav {
     padding:10px 16px
@@ -427,6 +432,7 @@ body {
     padding-bottom:70px
   }
 }
+/* 8. Ecrãs pequenos */
 @media(max-width:420px) {
   .home-bento-reference {
     grid-template-columns:1fr;
