@@ -210,7 +210,7 @@
       const nome = prompt('Nome completo:'); if (!nome) return;
       const tel = prompt('Telefone:'); if (!tel) return;
       const email = prompt('E-mail (opcional):') || '—';
-      const msg = '*CONSULTA KANAWA SOFT ERP*\\n\\n*Plano:* ' + plano + '\\n*Valor indicativo:* ' + valor.toLocaleString('pt-AO') + ' Kz\\n*Nome:* ' + nome + '\\n*Telefone:* ' + tel + '\\n*Email:* ' + email + '\\n\\nSolicito confirmação das condições.';
+      const msg = '*CONSULTA KANAWA SOFT ERP*\n\n*Plano:* ' + plano + '\n*Valor indicativo:* ' + valor.toLocaleString('pt-AO') + ' Kz\n*Nome:* ' + nome + '\n*Telefone:* ' + tel + '\n*Email:* ' + email + '\n\nSolicito confirmação das condições.';
       window.open('https://wa.me/244946299834?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
     document.getElementById('currentYear').textContent = new Date().getFullYear();
