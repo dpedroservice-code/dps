@@ -8,26 +8,86 @@
       "id": "decoracao-interiores",
       "name": "Decoração de interiores e design",
       "services": [
-        "Projetos de decoração de salas de estar",
-        "Decoração de quartos e suítes",
-        "Design e decoração de cozinhas",
-        "Decoração de casas de banho e lavabos",
-        "Design de interiores para escritórios",
-        "Decoração de lojas e espaços comerciais",
-        "Decoração de restaurantes, cafés e pastelarias",
-        "Decoração de hotéis e alojamentos",
-        "Projetos de interiores em 3D e visualização",
-        "Consultoria de design e decoração",
-        "Aplicação de papel de parede",
-        "Instalação de painéis decorativos em PVC, MDF e madeira",
-        "Revestimentos decorativos de paredes",
-        "Tetos falsos, sancas e elementos em gesso cartonado",
-        "Projetos de iluminação decorativa e LED",
-        "Consultoria de cores e acabamentos",
-        "Fornecimento e instalação de cortinas, persianas e estores",
-        "Decoração de halls, corredores e receções",
-        "Otimização e organização de espaços pequenos",
-        "Home staging para valorização de imóveis"
+        {
+          "name": "Projetos de decoração de salas de estar",
+          "image": "assets/catalogo/servicos/projetos-de-decoracao-de-salas-de-estar.svg"
+        },
+        {
+          "name": "Decoração de quartos e suítes",
+          "image": "assets/catalogo/servicos/decoracao-de-quartos-e-suites.svg"
+        },
+        {
+          "name": "Design e decoração de cozinhas",
+          "image": "assets/catalogo/servicos/design-e-decoracao-de-cozinhas.svg"
+        },
+        {
+          "name": "Decoração de casas de banho e lavabos",
+          "image": "assets/catalogo/servicos/decoracao-de-casas-de-banho-e-lavabos.svg"
+        },
+        {
+          "name": "Design de interiores para escritórios",
+          "image": "assets/catalogo/servicos/design-de-interiores-para-escritorios.svg"
+        },
+        {
+          "name": "Decoração de lojas e espaços comerciais",
+          "image": "assets/catalogo/servicos/decoracao-de-lojas-e-espacos-comerciais.svg"
+        },
+        {
+          "name": "Decoração de restaurantes, cafés e pastelarias",
+          "image": "assets/catalogo/servicos/decoracao-de-restaurantes-cafes-e-pastelarias.svg"
+        },
+        {
+          "name": "Decoração de hotéis e alojamentos",
+          "image": "assets/catalogo/servicos/decoracao-de-hoteis-e-alojamentos.svg"
+        },
+        {
+          "name": "Projetos de interiores em 3D e visualização",
+          "image": "assets/catalogo/servicos/projetos-de-interiores-em-3d-e-visualizacao.svg"
+        },
+        {
+          "name": "Consultoria de design e decoração",
+          "image": "assets/catalogo/servicos/consultoria-de-design-e-decoracao.svg"
+        },
+        {
+          "name": "Aplicação de papel de parede",
+          "image": "assets/catalogo/servicos/aplicacao-de-papel-de-parede.svg"
+        },
+        {
+          "name": "Instalação de painéis decorativos em PVC, MDF e madeira",
+          "image": "assets/catalogo/servicos/instalacao-de-paineis-decorativos-em-pvc-mdf-e-madeira.svg"
+        },
+        {
+          "name": "Revestimentos decorativos de paredes",
+          "image": "assets/catalogo/servicos/revestimentos-decorativos-de-paredes.svg"
+        },
+        {
+          "name": "Tetos falsos, sancas e elementos em gesso cartonado",
+          "image": "assets/catalogo/servicos/tetos-falsos-sancas-e-elementos-em-gesso-cartonado.svg"
+        },
+        {
+          "name": "Projetos de iluminação decorativa e LED",
+          "image": "assets/catalogo/servicos/projetos-de-iluminacao-decorativa-e-led.svg"
+        },
+        {
+          "name": "Consultoria de cores e acabamentos",
+          "image": "assets/catalogo/servicos/consultoria-de-cores-e-acabamentos.svg"
+        },
+        {
+          "name": "Fornecimento e instalação de cortinas, persianas e estores",
+          "image": "assets/catalogo/servicos/fornecimento-e-instalacao-de-cortinas-persianas-e-estores.svg"
+        },
+        {
+          "name": "Decoração de halls, corredores e receções",
+          "image": "assets/catalogo/servicos/decoracao-de-halls-corredores-e-rececoes.svg"
+        },
+        {
+          "name": "Otimização e organização de espaços pequenos",
+          "image": "assets/catalogo/servicos/otimizacao-e-organizacao-de-espacos-pequenos.svg"
+        },
+        {
+          "name": "Home staging para valorização de imóveis",
+          "image": "assets/catalogo/servicos/home-staging-para-valorizacao-de-imoveis.svg"
+        }
       ],
       "description": "Planeamento estético e funcional de ambientes residenciais e comerciais, incluindo acabamentos, iluminação, revestimentos e organização do espaço."
     },
@@ -35,12 +95,30 @@
       "id": "mobiliario-acabamentos",
       "name": "Mobiliário, remodelação e acabamentos",
       "services": [
-        "Móveis planejados e soluções por medida",
-        "Montagem e instalação de mobiliário",
-        "Remodelação e renovação de espaços interiores",
-        "Pintura interior e acabamentos",
-        "Aplicação de revestimentos e rodapés",
-        "Montagem de divisórias e soluções de arrumação"
+        {
+          "name": "Móveis planejados e soluções por medida",
+          "image": "assets/catalogo/servicos/moveis-planejados-e-solucoes-por-medida.svg"
+        },
+        {
+          "name": "Montagem e instalação de mobiliário",
+          "image": "assets/catalogo/servicos/montagem-e-instalacao-de-mobiliario.svg"
+        },
+        {
+          "name": "Remodelação e renovação de espaços interiores",
+          "image": "assets/catalogo/servicos/remodelacao-e-renovacao-de-espacos-interiores.svg"
+        },
+        {
+          "name": "Pintura interior e acabamentos",
+          "image": "assets/catalogo/servicos/pintura-interior-e-acabamentos.svg"
+        },
+        {
+          "name": "Aplicação de revestimentos e rodapés",
+          "image": "assets/catalogo/servicos/aplicacao-de-revestimentos-e-rodapes.svg"
+        },
+        {
+          "name": "Montagem de divisórias e soluções de arrumação",
+          "image": "assets/catalogo/servicos/montagem-de-divisorias-e-solucoes-de-arrumacao.svg"
+        }
       ],
       "description": "Soluções de mobiliário, montagem e renovação de interiores, ajustadas às dimensões, utilização e necessidades do espaço."
     },
@@ -48,17 +126,50 @@
       "id": "seguranca-eletronica",
       "name": "Segurança eletrónica",
       "services": [
-        "Venda e instalação de câmaras CCTV IP e analógicas",
-        "Instalação e configuração de sistemas Dahua e Hikvision",
-        "Instalação de DVR e NVR",
-        "Configuração de visualização remota por aplicação",
-        "Sistemas de alarme de intrusão",
-        "Controlo de acesso biométrico e RFID",
-        "Vídeo porteiros e intercomunicadores",
-        "Sensores de movimento e presença",
-        "Proteção perimetral e cerca elétrica",
-        "Deteção de incêndio e sensores de fumo",
-        "Manutenção preventiva e corretiva de sistemas de segurança"
+        {
+          "name": "Venda e instalação de câmaras CCTV IP e analógicas",
+          "image": "assets/catalogo/servicos/venda-e-instalacao-de-camaras-cctv-ip-e-analogicas.svg"
+        },
+        {
+          "name": "Instalação e configuração de sistemas Dahua e Hikvision",
+          "image": "assets/catalogo/servicos/instalacao-e-configuracao-de-sistemas-dahua-e-hikvision.svg"
+        },
+        {
+          "name": "Instalação de DVR e NVR",
+          "image": "assets/catalogo/servicos/instalacao-de-dvr-e-nvr.svg"
+        },
+        {
+          "name": "Configuração de visualização remota por aplicação",
+          "image": "assets/catalogo/servicos/configuracao-de-visualizacao-remota-por-aplicacao.svg"
+        },
+        {
+          "name": "Sistemas de alarme de intrusão",
+          "image": "assets/catalogo/servicos/sistemas-de-alarme-de-intrusao.svg"
+        },
+        {
+          "name": "Controlo de acesso biométrico e RFID",
+          "image": "assets/catalogo/servicos/controlo-de-acesso-biometrico-e-rfid.svg"
+        },
+        {
+          "name": "Vídeo porteiros e intercomunicadores",
+          "image": "assets/catalogo/servicos/video-porteiros-e-intercomunicadores.svg"
+        },
+        {
+          "name": "Sensores de movimento e presença",
+          "image": "assets/catalogo/servicos/sensores-de-movimento-e-presenca.svg"
+        },
+        {
+          "name": "Proteção perimetral e cerca elétrica",
+          "image": "assets/catalogo/servicos/protecao-perimetral-e-cerca-eletrica.svg"
+        },
+        {
+          "name": "Deteção de incêndio e sensores de fumo",
+          "image": "assets/catalogo/servicos/detecao-de-incendio-e-sensores-de-fumo.svg"
+        },
+        {
+          "name": "Manutenção preventiva e corretiva de sistemas de segurança",
+          "image": "assets/catalogo/servicos/manutencao-preventiva-e-corretiva-de-sistemas-de-seguranca.svg"
+        }
       ],
       "description": "Conceção, fornecimento, instalação e manutenção de sistemas de videovigilância, alarmes e controlo de acesso."
     },
@@ -66,15 +177,42 @@
       "id": "informatica-redes",
       "name": "Informática, redes e suporte técnico",
       "services": [
-        "Venda e fornecimento de computadores e periféricos",
-        "Montagem e manutenção de computadores",
-        "Instalação e configuração de impressoras",
-        "Instalação de redes estruturadas e cablagem",
-        "Configuração de routers, switches e pontos de acesso",
-        "Suporte técnico presencial e remoto",
-        "Manutenção de hardware e software",
-        "Instalação e configuração de sistemas operativos e aplicações",
-        "Consultoria informática para empresas"
+        {
+          "name": "Venda e fornecimento de computadores e periféricos",
+          "image": "assets/catalogo/servicos/venda-e-fornecimento-de-computadores-e-perifericos.svg"
+        },
+        {
+          "name": "Montagem e manutenção de computadores",
+          "image": "assets/catalogo/servicos/montagem-e-manutencao-de-computadores.svg"
+        },
+        {
+          "name": "Instalação e configuração de impressoras",
+          "image": "assets/catalogo/servicos/instalacao-e-configuracao-de-impressoras.svg"
+        },
+        {
+          "name": "Instalação de redes estruturadas e cablagem",
+          "image": "assets/catalogo/servicos/instalacao-de-redes-estruturadas-e-cablagem.svg"
+        },
+        {
+          "name": "Configuração de routers, switches e pontos de acesso",
+          "image": "assets/catalogo/servicos/configuracao-de-routers-switches-e-pontos-de-acesso.svg"
+        },
+        {
+          "name": "Suporte técnico presencial e remoto",
+          "image": "assets/catalogo/servicos/suporte-tecnico-presencial-e-remoto.svg"
+        },
+        {
+          "name": "Manutenção de hardware e software",
+          "image": "assets/catalogo/servicos/manutencao-de-hardware-e-software.svg"
+        },
+        {
+          "name": "Instalação e configuração de sistemas operativos e aplicações",
+          "image": "assets/catalogo/servicos/instalacao-e-configuracao-de-sistemas-operativos-e-aplicacoes.svg"
+        },
+        {
+          "name": "Consultoria informática para empresas",
+          "image": "assets/catalogo/servicos/consultoria-informatica-para-empresas.svg"
+        }
       ],
       "description": "Equipamentos, instalação, configuração e assistência técnica para computadores, periféricos e redes de comunicação."
     },
@@ -82,15 +220,42 @@
       "id": "desenvolvimento-digital",
       "name": "Desenvolvimento digital e software",
       "services": [
-        "Criação de websites institucionais",
-        "Criação de lojas online",
-        "Desenvolvimento de aplicações web e móveis",
-        "Desenvolvimento e implementação de sistemas ERP",
-        "Implementação e suporte do Kanawa Soft ERP",
-        "Domínios, alojamento e publicação de websites",
-        "Manutenção e atualização de websites",
-        "Design gráfico e identidade visual",
-        "Gestão e criação de conteúdos para redes sociais"
+        {
+          "name": "Criação de websites institucionais",
+          "image": "assets/catalogo/servicos/criacao-de-websites-institucionais.svg"
+        },
+        {
+          "name": "Criação de lojas online",
+          "image": "assets/catalogo/servicos/criacao-de-lojas-online.svg"
+        },
+        {
+          "name": "Desenvolvimento de aplicações web e móveis",
+          "image": "assets/catalogo/servicos/desenvolvimento-de-aplicacoes-web-e-moveis.svg"
+        },
+        {
+          "name": "Desenvolvimento e implementação de sistemas ERP",
+          "image": "assets/catalogo/servicos/desenvolvimento-e-implementacao-de-sistemas-erp.svg"
+        },
+        {
+          "name": "Implementação e suporte do Kanawa Soft ERP",
+          "image": "assets/catalogo/servicos/implementacao-e-suporte-do-kanawa-soft-erp.svg"
+        },
+        {
+          "name": "Domínios, alojamento e publicação de websites",
+          "image": "assets/catalogo/servicos/dominios-alojamento-e-publicacao-de-websites.svg"
+        },
+        {
+          "name": "Manutenção e atualização de websites",
+          "image": "assets/catalogo/servicos/manutencao-e-atualizacao-de-websites.svg"
+        },
+        {
+          "name": "Design gráfico e identidade visual",
+          "image": "assets/catalogo/servicos/design-grafico-e-identidade-visual.svg"
+        },
+        {
+          "name": "Gestão e criação de conteúdos para redes sociais",
+          "image": "assets/catalogo/servicos/gestao-e-criacao-de-conteudos-para-redes-sociais.svg"
+        }
       ],
       "description": "Criação e manutenção de plataformas digitais, websites, lojas online, aplicações e soluções de gestão empresarial."
     },
@@ -98,13 +263,34 @@
       "id": "energia-eletricidade",
       "name": "Energia, eletricidade e automação",
       "services": [
-        "Instalações elétricas residenciais e comerciais",
-        "Instalação e manutenção de sistemas de energia solar",
-        "Dimensionamento de soluções solares sob consulta",
-        "Instalação de painéis, inversores e baterias",
-        "Manutenção e verificação de sistemas solares",
-        "Iluminação técnica e inteligente",
-        "Automação residencial e casa inteligente"
+        {
+          "name": "Instalações elétricas residenciais e comerciais",
+          "image": "assets/catalogo/servicos/instalacoes-eletricas-residenciais-e-comerciais.svg"
+        },
+        {
+          "name": "Instalação e manutenção de sistemas de energia solar",
+          "image": "assets/catalogo/servicos/instalacao-e-manutencao-de-sistemas-de-energia-solar.svg"
+        },
+        {
+          "name": "Dimensionamento de soluções solares sob consulta",
+          "image": "assets/catalogo/servicos/dimensionamento-de-solucoes-solares-sob-consulta.svg"
+        },
+        {
+          "name": "Instalação de painéis, inversores e baterias",
+          "image": "assets/catalogo/servicos/instalacao-de-paineis-inversores-e-baterias.svg"
+        },
+        {
+          "name": "Manutenção e verificação de sistemas solares",
+          "image": "assets/catalogo/servicos/manutencao-e-verificacao-de-sistemas-solares.svg"
+        },
+        {
+          "name": "Iluminação técnica e inteligente",
+          "image": "assets/catalogo/servicos/iluminacao-tecnica-e-inteligente.svg"
+        },
+        {
+          "name": "Automação residencial e casa inteligente",
+          "image": "assets/catalogo/servicos/automacao-residencial-e-casa-inteligente.svg"
+        }
       ],
       "description": "Instalações e soluções de energia elétrica e solar, com avaliação técnica dos equipamentos e necessidades do local."
     },
@@ -112,12 +298,30 @@
       "id": "grafica-audiovisual",
       "name": "Gráfica, fotografia e audiovisual",
       "services": [
-        "Impressão digital e materiais gráficos",
-        "Cartões de visita, flyers, banners e catálogos",
-        "Criação de logótipos e identidade visual",
-        "Fotografia e vídeo para eventos",
-        "Edição de fotografia e vídeo",
-        "Design de publicidade para redes sociais"
+        {
+          "name": "Impressão digital e materiais gráficos",
+          "image": "assets/catalogo/servicos/impressao-digital-e-materiais-graficos.svg"
+        },
+        {
+          "name": "Cartões de visita, flyers, banners e catálogos",
+          "image": "assets/catalogo/servicos/cartoes-de-visita-flyers-banners-e-catalogos.svg"
+        },
+        {
+          "name": "Criação de logótipos e identidade visual",
+          "image": "assets/catalogo/servicos/criacao-de-logotipos-e-identidade-visual.svg"
+        },
+        {
+          "name": "Fotografia e vídeo para eventos",
+          "image": "assets/catalogo/servicos/fotografia-e-video-para-eventos.svg"
+        },
+        {
+          "name": "Edição de fotografia e vídeo",
+          "image": "assets/catalogo/servicos/edicao-de-fotografia-e-video.svg"
+        },
+        {
+          "name": "Design de publicidade para redes sociais",
+          "image": "assets/catalogo/servicos/design-de-publicidade-para-redes-sociais.svg"
+        }
       ],
       "description": "Produção de materiais gráficos e conteúdos visuais para comunicação, divulgação de marcas e cobertura de eventos."
     },
@@ -125,13 +329,34 @@
       "id": "importacao-comercio",
       "name": "Importação, fornecimento e comércio",
       "services": [
-        "Pesquisa e cotação de produtos internacionais",
-        "Apoio em compras e importação sob consulta",
-        "Fornecimento de equipamentos tecnológicos",
-        "Fornecimento de material elétrico e acessórios",
-        "Fornecimento de material de escritório e papelaria",
-        "Fornecimento de acessórios para telemóveis",
-        "Fornecimento de produtos e equipamentos por encomenda"
+        {
+          "name": "Pesquisa e cotação de produtos internacionais",
+          "image": "assets/catalogo/servicos/pesquisa-e-cotacao-de-produtos-internacionais.svg"
+        },
+        {
+          "name": "Apoio em compras e importação sob consulta",
+          "image": "assets/catalogo/servicos/apoio-em-compras-e-importacao-sob-consulta.svg"
+        },
+        {
+          "name": "Fornecimento de equipamentos tecnológicos",
+          "image": "assets/catalogo/servicos/fornecimento-de-equipamentos-tecnologicos.svg"
+        },
+        {
+          "name": "Fornecimento de material elétrico e acessórios",
+          "image": "assets/catalogo/servicos/fornecimento-de-material-eletrico-e-acessorios.svg"
+        },
+        {
+          "name": "Fornecimento de material de escritório e papelaria",
+          "image": "assets/catalogo/servicos/fornecimento-de-material-de-escritorio-e-papelaria.svg"
+        },
+        {
+          "name": "Fornecimento de acessórios para telemóveis",
+          "image": "assets/catalogo/servicos/fornecimento-de-acessorios-para-telemoveis.svg"
+        },
+        {
+          "name": "Fornecimento de produtos e equipamentos por encomenda",
+          "image": "assets/catalogo/servicos/fornecimento-de-produtos-e-equipamentos-por-encomenda.svg"
+        }
       ],
       "description": "Pesquisa, cotação e fornecimento de equipamentos e materiais, incluindo pedidos específicos sujeitos a confirmação."
     },
@@ -139,10 +364,22 @@
       "id": "formacao",
       "name": "Formação e capacitação",
       "services": [
-        "Formação em informática básica",
-        "Formação em ferramentas digitais e software",
-        "Capacitação técnica em redes e segurança eletrónica",
-        "Formação empresarial mediante calendário e disponibilidade"
+        {
+          "name": "Formação em informática básica",
+          "image": "assets/catalogo/servicos/formacao-em-informatica-basica.svg"
+        },
+        {
+          "name": "Formação em ferramentas digitais e software",
+          "image": "assets/catalogo/servicos/formacao-em-ferramentas-digitais-e-software.svg"
+        },
+        {
+          "name": "Capacitação técnica em redes e segurança eletrónica",
+          "image": "assets/catalogo/servicos/capacitacao-tecnica-em-redes-e-seguranca-eletronica.svg"
+        },
+        {
+          "name": "Formação empresarial mediante calendário e disponibilidade",
+          "image": "assets/catalogo/servicos/formacao-empresarial-mediante-calendario-e-disponibilidade.svg"
+        }
       ],
       "description": "Capacitação prática em informática, ferramentas digitais, redes e segurança eletrónica, conforme calendário disponível."
     }
