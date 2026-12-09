@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "company": "D.PEDRO SOLUÇÕES LDA",
+  "currency": "AOA",
+  "note": "Este ficheiro organiza famílias de produtos e exemplos para catálogo. Não representa stock confirmado. Consultar o catálogo operacional existente em assets/js/products.js para os artigos, preços e quantidades atualmente configurados. Novos artigos permanecem sob consulta até confirmação de preço, marca, imagem e stock.",
+  "sourceOfTruth": "dps/assets/js/products.js",
+  "existingCatalogCategories": [
+    {
+      "id": "informatica",
+      "name": "Informática e redes",
+      "examples": [
+        "Computadores desktop e portáteis",
+        "Monitores, teclados e ratos",
+        "Impressoras e scanners",
+        "Servidores NAS",
+        "Routers, switches e access points",
+        "Cabos e acessórios de rede",
+        "UPS e licenças de software"
+      ],
+      "description": "Equipamentos e acessórios para trabalho, estudo, produtividade e infraestrutura de redes, incluindo computadores, impressão e conectividade.",
+      "image": "assets/catalogo/produtos/informatica.svg"
+    },
+    {
+      "id": "grafica",
+      "name": "Gráfica e design",
+      "examples": [
+        "Cartões de visita",
+        "Flyers e papel timbrado",
+        "Banners e outdoors",
+        "Camisetas personalizadas",
+        "Catálogos comerciais",
+        "Serviços de impressão e edição"
+      ],
+      "description": "Materiais de comunicação visual e serviços de impressão para empresas, eventos, divulgação e identidade de marca.",
+      "image": "assets/catalogo/produtos/grafica.svg"
+    },
+    {
+      "id": "energia",
+      "name": "Energia solar e material elétrico",
+      "examples": [
+        "Painéis solares",
+        "Inversores",
+        "Baterias",
+        "Controladores MPPT",
+        "Estruturas e cabos solares",
+        "Disjuntores e quadros elétricos",
+        "Lâmpadas LED e kits solares"
+      ],
+      "description": "Componentes e acessórios para sistemas solares e instalações elétricas. A compatibilidade deve ser confirmada antes da compra.",
+      "image": "assets/catalogo/produtos/energia.svg"
+    },
+    {
+      "id": "papelaria",
+      "name": "Papelaria e escritório",
+      "examples": [
+        "Papel A4 e cadernos",
+        "Canetas e material escolar",
+        "Pastas e organizadores",
+        "Toners e cartuchos",
+        "Calculadoras e acessórios"
+      ],
+      "description": "Artigos de escritório, material escolar, consumíveis de impressão e soluções de organização para o dia a dia.",
+      "image": "assets/catalogo/produtos/papelaria.svg"
+    },
+    {
+      "id": "telecom",
+      "name": "Telecomunicações",
+      "examples": [
+        "Antenas e receptores",
+        "Routers 4G/5G",
+        "Cabos HDMI e USB-C",
+        "Carregadores",
+        "Auscultadores",
+        "Acessórios para telemóveis"
+      ],
+      "description": "Equipamentos e acessórios de conectividade, comunicação e utilização de dispositivos móveis.",
+      "image": "assets/catalogo/produtos/telecom.svg"
+    },
+    {
+      "id": "rastreio",
+      "name": "Rastreamento e proteção",
+      "examples": [
+        "Rastreadores GPS",
+        "Soluções de gestão de frota",
+        "Cofres",
+        "Equipamentos de proteção individual",
+        "Kits de biossegurança"
+      ],
+      "description": "Equipamentos e soluções de localização, proteção e apoio à gestão de veículos, instalações e segurança no trabalho.",
+      "image": "assets/catalogo/produtos/rastreio.svg"
+    },
+    {
+      "id": "servicos",
+      "name": "Serviços empresariais",
+      "examples": [
+        "Consultoria TI",
+        "Instalação de segurança",
+        "Manutenção técnica",
+        "Redes estruturadas",
+        "Formação e assistência"
+      ],
+      "description": "Serviços técnicos e empresariais apresentados nesta área para facilitar a consulta e o pedido de proposta.",
+      "image": "assets/catalogo/produtos/servicos.svg"
+    }
+  ],
+  "additionalCatalogFamilies": [
+    {
+      "id": "cctv-seguranca",
+      "name": "CCTV e segurança eletrónica",
+      "availability": "sob-consulta",
+      "examples": [
+        "Câmaras IP e analógicas",
+        "Kits CCTV",
+        "DVR e NVR",
+        "Discos para videovigilância",
+        "Alarmes e sensores",
+        "Controlo de acesso",
+        "Vídeo porteiros",
+        "Acessórios de instalação"
+      ],
+      "brands": [
+        "Dahua",
+        "Hikvision"
+      ],
+      "description": "Equipamentos para videovigilância e proteção eletrónica, incluindo câmaras, gravadores, alarmes e controlo de acesso.",
+      "image": "assets/catalogo/produtos/cctv-seguranca.svg"
+    },
+    {
+      "id": "decoracao-interiores",
+      "name": "Decoração e interiores",
+      "availability": "sob-consulta",
+      "examples": [
+        "Papel de parede",
+        "Painéis decorativos PVC/MDF/madeira",
+        "Revestimentos de parede",
+        "Sancas e elementos decorativos",
+        "Luminárias e fitas LED",
+        "Cortinas e persianas",
+        "Acessórios de decoração"
+      ],
+      "description": "Elementos decorativos e revestimentos para personalizar e valorizar espaços residenciais e comerciais.",
+      "image": "assets/catalogo/produtos/decoracao-interiores.svg"
+    },
+    {
+      "id": "mobiliario",
+      "name": "Mobiliário e organização",
+      "availability": "sob-consulta",
+      "examples": [
+        "Móveis planejados por medida",
+        "Mobiliário de sala e quarto",
+        "Mobiliário de escritório",
+        "Soluções de arrumação",
+        "Mobiliário comercial"
+      ],
+      "description": "Mobiliário e soluções de arrumação para casas, escritórios e estabelecimentos comerciais.",
+      "image": "assets/catalogo/produtos/mobiliario.svg"
+    },
+    {
+      "id": "casa-inteligente",
+      "name": "Casa inteligente e automação",
+      "availability": "sob-consulta",
+      "examples": [
+        "Lâmpadas inteligentes",
+        "Interruptores inteligentes",
+        "Sensores e automatismos",
+        "Controladores e hubs",
+        "Videoporteiros conectados"
+      ],
+      "description": "Dispositivos e componentes para automatização e controlo inteligente de iluminação, acessos e equipamentos.",
+      "image": "assets/catalogo/produtos/casa-inteligente.svg"
+    },
+    {
+      "id": "eletrica-instalacao",
+      "name": "Material elétrico",
+      "availability": "sob-consulta",
+      "examples": [
+        "Cabos e condutores",
+        "Disjuntores e proteções",
+        "Quadros elétricos",
+        "Tomadas e interruptores",
+        "Iluminação técnica"
+      ],
+      "description": "Materiais e componentes para instalações elétricas, proteção de circuitos e iluminação.",
+      "image": "assets/catalogo/produtos/eletrica-instalacao.svg"
+    },
+    {
+      "id": "cosmeticos",
+      "name": "Cosméticos e cuidados pessoais",
+      "availability": "sob-consulta",
+      "examples": [
+        "Produtos de higiene e cuidados pessoais",
+        "Acessórios de beleza",
+        "Kits de cuidados pessoais"
+      ],
+      "description": "Produtos de higiene, beleza e cuidados pessoais, sujeitos à confirmação de marca e disponibilidade.",
+      "image": "assets/catalogo/produtos/cosmeticos.svg"
+    },
+    {
+      "id": "importados",
+      "name": "Produtos por encomenda e importação",
+      "availability": "sob-consulta",
+      "examples": [
+        "Equipamentos e acessórios solicitados pelo cliente",
+        "Compras internacionais mediante cotação",
+        "Fornecimento por encomenda"
+      ],
+      "description": "Artigos específicos e equipamentos por encomenda, mediante pesquisa, cotação e confirmação das condições de fornecimento.",
+      "image": "assets/catalogo/produtos/importados.svg"
+    }
+  ],
+  "partnerBrands": [
+    "Dahua",
+    "Hikvision",
+    "Ponto Mil",
+    "Nova Extra",
+    "Futuro Inteligente",
+    "Nossa Casa"
+  ],
+  "productPublicationRules": [
+    "Não publicar preços ou stock sem confirmação comercial.",
+    "Não criar marcas, modelos, imagens ou garantias fictícias.",
+    "Artigos sob consulta devem mostrar 'Peça cotação'.",
+    "Confirmar disponibilidade, prazo e condições antes de aceitar encomendas."
+  ]
+}

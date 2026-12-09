@@ -1,77 +1,58 @@
 /* =========================================================
-   D.PEDRO SOLUÇÕES — MENU RESPONSIVO AUTOMÁTICO
-   Adapta o menu ao tamanho do ecrã em tempo real
+   D.PEDRO SOLUÇÕES — NAVEGAÇÃO RESPONSIVA ACESSÍVEL
    ========================================================= */
 'use strict';
 
 (function () {
-  const BREAKPOINTS = { mobile: 768, tablet: 992, desktop: 1200 };
+  const BREAKPOINT = 768;
+  let toggle = null;
 
-  function getDevice() {
-    const w = window.innerWidth;
-    if (w < BREAKPOINTS.mobile) return 'mobile';
-    if (w < BREAKPOINTS.tablet) return 'tablet';
-    if (w < BREAKPOINTS.desktop) return 'small-desktop';
-    return 'desktop';
+  function ensureToggle(nav, menu) {
+    if (!toggle) {
+      toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.id = 'navToggle';
+      toggle.className = 'nav-toggle';
+      toggle.setAttribute('aria-label', 'Abrir menu');
+      toggle.setAttribute('aria-controls', menu.id || 'mainNavigation');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i><span>Menu</span>';
+      toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        toggle.innerHTML = open
+          ? '<i class="fas fa-times" aria-hidden="true"></i><span>Fechar</span>'
+          : '<i class="fas fa-bars" aria-hidden="true"></i><span>Menu</span>';
+      });
+    }
+    if (!toggle.isConnected) nav.appendChild(toggle);
   }
 
   function apply() {
-    const device = getDevice();
-    const body = document.body;
-    body.dataset.device = device;
+    const nav = document.querySelector('.site-nav');
+    const menu = document.querySelector('.site-nav .nav-menu');
+    if (!nav || !menu) return;
 
-    // Adiciona classe ao nav
-    const nav = document.querySelector('nav');
-    if (nav) {
-      nav.dataset.device = device;
-    }
+    const mobile = window.innerWidth < BREAKPOINT;
+    document.body.dataset.device = mobile ? 'mobile' : (window.innerWidth < 1100 ? 'tablet' : 'desktop');
 
-    // Mega-menu: ajustar largura dinamicamente
-    document.querySelectorAll('.mega-menu').forEach(m => {
-      if (device === 'mobile') {
-        m.style.minWidth = '100%';
-        m.style.maxWidth = '100%';
-      } else if (device === 'tablet') {
-        m.style.minWidth = '580px';
-        m.style.maxWidth = '700px';
-      } else if (device === 'small-desktop') {
-        m.style.minWidth = '700px';
-        m.style.maxWidth = '900px';
-      } else {
-        m.style.minWidth = '900px';
-        m.style.maxWidth = '1140px';
-      }
-    });
-
-    // Botão hamburger em mobile
-    let toggle = document.getElementById('navToggle');
-    const menu = document.querySelector('.nav-menu');
-    if (device === 'mobile') {
-      if (!toggle && menu) {
-        toggle = document.createElement('button');
-        toggle.id = 'navToggle';
-        toggle.innerHTML = '<i class="fas fa-bars"></i>';
-        toggle.style.cssText = 'background:var(--primary);color:#fff;border:none;width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:1.2rem;margin-left:auto;';
-        toggle.onclick = () => {
-          menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-        };
-        nav.appendChild(toggle);
-      }
-      if (menu) menu.style.display = 'none';
+    if (mobile) {
+      ensureToggle(nav, menu);
     } else {
-      if (toggle) toggle.remove();
-      if (menu) menu.style.display = '';
+      menu.classList.remove('is-open');
+      if (toggle) {
+        toggle.remove();
+        toggle = null;
+      }
     }
   }
 
-  // Reaplica em resize (debounced)
-  let timer;
+  document.addEventListener('DOMContentLoaded', apply);
   window.addEventListener('resize', () => {
-    clearTimeout(timer);
-    timer = setTimeout(apply, 150);
+    window.clearTimeout(window.__dpNavResize);
+    window.__dpNavResize = window.setTimeout(apply, 120);
   });
 
-  document.addEventListener('DOMContentLoaded', apply);
-
-  window.NAV_RESPONSIVE = { apply, getDevice };
+  window.NAV_RESPONSIVE = { apply };
 })();
