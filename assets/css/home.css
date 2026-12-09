@@ -451,3 +451,34 @@ body {
     transition:none
   }
 }
+
+/* Estado vazio do catálogo — apresentação clara quando não há artigos publicados */
+.catalog-empty {
+  grid-column:1 / -1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:190px;
+  padding:28px 20px;
+  text-align:center;
+  color:var(--text-muted,#475569);
+  background:var(--card,#fff);
+  border:1px dashed var(--border,#e2e8f0);
+  border-radius:18px;
+}
+.catalog-empty > i {
+  font-size:2rem;
+  color:var(--dps-blue,#0b2545);
+}
+.catalog-empty p {
+  max-width:620px;
+  margin:0;
+  line-height:1.6;
+}
+.catalog-empty .btn { margin-top:4px; }
+@media(max-width:480px) {
+  .catalog-empty { min-height:160px; padding:22px 14px; }
+  .catalog-empty .btn { width:100%; max-width:280px; }
+}
