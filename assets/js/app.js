@@ -32,6 +32,10 @@
     const grid = document.getElementById('featuredProducts');
     if (!grid) return;
     const featured = products.filter(p => p.status === 'publicado' && p.promo && p.promo < p.price).slice(0, 8);
+    if (!featured.length) {
+      grid.innerHTML = '<div class="catalog-empty" role="status"><i class="fas fa-tags" aria-hidden="true"></i><p>Estamos a preparar os produtos em destaque. Consulte a equipa para confirmar as opções disponíveis.</p><a class="btn btn-primary" href="https://wa.me/244946299834?text=Olá%20D.PEDRO%20SOLUÇÕES,%20gostaria%20de%20consultar%20os%20produtos%20disponíveis." target="_blank" rel="noopener noreferrer">Consultar produtos</a></div>';
+      return;
+    }
     grid.innerHTML = featured.map(productCardHTML).join('');
   }
 
@@ -114,7 +118,11 @@
     if (sort === 'price-desc') filtered.sort((a, b) => (b.promo || b.price) - (a.promo || a.price));
     if (sort === 'name')       filtered.sort((a, b) => a.name.localeCompare(b.name));
     if (!filtered.length) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);"><i class="fas fa-search" style="font-size:3rem;margin-bottom:1rem;display:block;"></i>Nenhum produto encontrado.</div>';
+      const hasSearch = Boolean(search.trim());
+      const message = hasSearch
+        ? 'Não encontrámos produtos com esses critérios. Experimente outra pesquisa.'
+        : 'O catálogo está a ser atualizado. Contacte-nos para confirmar produtos, preços e disponibilidade.';
+      grid.innerHTML = `<div class="catalog-empty" role="status"><i class="fas fa-box-open" aria-hidden="true"></i><p>${message}</p><a class="btn btn-primary" href="https://wa.me/244946299834?text=Olá%20D.PEDRO%20SOLUÇÕES,%20gostaria%20de%20consultar%20o%20catálogo." target="_blank" rel="noopener noreferrer">Consultar catálogo pelo WhatsApp</a></div>`;
       return;
     }
     grid.innerHTML = filtered.map(productCardHTML).join('');
