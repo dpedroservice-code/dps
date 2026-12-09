@@ -129,7 +129,7 @@
         image: `assets/${id}.png`,
         specs: src.specs,
         description: src.desc,
-        status: 'publicado',          // publicado | rascunho | partilhado
+        status: 'rascunho',          // publicado | rascunho | partilhado
         shared: false,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
