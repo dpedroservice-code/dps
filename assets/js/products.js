@@ -121,7 +121,7 @@
       image: 'assets/product-placeholder.svg',
       specs: src.specs,
       description: src.desc,
-      status: 'publicado',
+      status: 'rascunho',
       shared: false,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
