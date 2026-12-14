@@ -409,7 +409,7 @@
     doLogin, logout, setFilter, setSearch,
     openForm, closeForm, saveForm, editProduct,
     toggleStatus, deleteProduct, shareProduct,
-    exportAll, resetAll, switchTab,
+    exportAll, resetAll, switchTab, savePricing, calculateLabor, calculateDelivery,
     renderErp, saveErpConfig, togglePlugin, syncProducts,
     renderOrders
   };
