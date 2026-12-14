@@ -17,7 +17,7 @@
     if (ix.name < 0) throw Error("Não foi encontrada a coluna Produto/Designação.");
     return rows.slice(1).filter(r => text(r[ix.name])).map((r,i) => ({
       name:text(r[ix.name]), brand:ix.brand < 0 ? "" : text(r[ix.brand]),
-      supplierCost:ix.cost < 0 ? 0 : money(r[ix.cost]), price:ix.price < 0 ? 0 : money(r[ix.price]),
+      supplierCost:ix.cost >= 0 ? money(r[ix.cost]) : (ix.price >= 0 ? money(r[ix.price]) : null), price:ix.cost >= 0 ? Math.round(money(r[ix.cost])*1.25) : (ix.price >= 0 ? Math.round(money(r[ix.price])*1.25) : null),
       stock:ix.stock < 0 ? 0 : Math.max(0,parseInt(r[ix.stock],10)||0),
       category:"informatica", promo:null, warranty:"", image:"assets/catalogo/produtos/informatica.svg",
       specs:"", description:"Importado de fornecedor; confirmar especificações.",
@@ -62,7 +62,7 @@
       try{
         pending=await read(file);
         el("importPreview").innerHTML="<p>"+pending.length+" artigos encontrados. Pré-visualização:</p><table class='admin-table'><thead><tr><th>Produto</th><th>Marca</th><th>Custo</th><th>Preço</th><th>Stock</th></tr></thead><tbody>"+pending.slice(0,100).map(p=>"<tr><td>"+esc(p.name)+"</td><td>"+esc(p.brand)+"</td><td>"+(p.supplierCost||"Por confirmar")+"</td><td>"+(p.price||"Por confirmar")+"</td><td>"+p.stock+"</td></tr>").join("")+"</tbody></table>";
-        el("importCommit").disabled=!pending.length; el("importStatus").textContent="Reveja os dados. Todos entram como rascunho.";
+        el("importCommit").disabled=!pending.length; el("importStatus").textContent="Reveja os dados. Preço de venda calculado com margem padrão de 25%; todos entram como rascunho para validação.";
       }catch(error){pending=[];el("importCommit").disabled=true;el("importPreview").textContent="";el("importStatus").textContent=error.message;}
     },
     commit:function(){
