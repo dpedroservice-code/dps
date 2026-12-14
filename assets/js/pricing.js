@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const KEY='dpedro_pricing_config';
- const DEFAULT={marginPercent:25,promoPercent:15,promoEnabled:false,promoStart:'',promoEnd:'',laborStoreDiscountPercent:25,laborExternalPercent:50,deliveryMode:'quote',internationalFreightMode:'third_party_quote',currency:'AOA'};
+ const DEFAULT={marginPercent:25,promoPercent:15,promoEnabled:false,promoStart:'',promoEnd:'',laborStoreDiscountPercent:25,laborExternalPercent:50,deliveryRatePerKm:null,deliveryBaseFee:0,deliveryMode:'quote',internationalFreightMode:'third_party_quote',currency:'AOA'};
  function config(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(_){return {...DEFAULT};}}
  function save(value){const c={...DEFAULT,...value};localStorage.setItem(KEY,JSON.stringify(c));window.dispatchEvent(new CustomEvent('dpedro:pricing-updated',{detail:c}));return c;}
  function round(n){return Math.round((Number(n)+Number.EPSILON)*100)/100;}
