@@ -32,6 +32,7 @@
 
   function addToCart(product, qty) {
     qty = Math.max(1, parseInt(qty) || 1);
+    if (!product || !Number(product.promo || product.price)) { alert('Preço sob consulta. Contacte a equipa para confirmar o valor antes de encomendar.'); return; }
     const items = loadCart();
     const idx = items.findIndex(i => i.id === product.id);
     const price = product.promo || product.price;
