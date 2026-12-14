@@ -32,10 +32,12 @@
 
   function addToCart(product, qty) {
     qty = Math.max(1, parseInt(qty) || 1);
-    if (!product || !Number(product.promo || product.price)) { alert('Preço sob consulta. Contacte a equipa para confirmar o valor antes de encomendar.'); return; }
+    if (!product || Number(product.stock) <= 0) { alert('Produto sem stock confirmado. Solicite disponibilidade e orçamento pelo WhatsApp antes de encomendar.'); return; }
+    if (!Number(product.price)) { alert('Preço sob consulta. Contacte a equipa para confirmar o valor antes de encomendar.'); return; }
     const items = loadCart();
     const idx = items.findIndex(i => i.id === product.id);
-    const price = window.DPEDRO_PRICING ? window.DPEDRO_PRICING.discountSalePrice(product.price,{promoEligible:product.promoEligible!==false}) : (product.promo || product.price);
+    const seasonal = !!window.DPEDRO_PRICING?.activePromo();
+    const price = seasonal && window.DPEDRO_PRICING ? window.DPEDRO_PRICING.discountSalePrice(product.price,{promoEligible:product.promoEligible!==false}) : (Number(product.promo)>0 && Number(product.promo)<Number(product.price) ? Number(product.promo) : Number(product.price));
     if (idx > -1) {
       items[idx].qty = Math.min(product.stock, items[idx].qty + qty);
     } else {
