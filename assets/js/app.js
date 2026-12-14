@@ -44,7 +44,7 @@
     if (!grid) return;
     grid.innerHTML = window.DPEDRO_DB.categories.map(c => `
       <div class="category-card ${c.id === currentCategory ? 'active' : ''}" onclick="setCategory('${c.id}')">
-        <i class="fas ${c.icon}"></i><span>${c.name}</span>
+        ${c.image ? `<img src="${c.image}" alt="" loading="lazy">` : `<i class="fas ${c.icon}"></i>`}<span>${c.name}</span>
       </div>
     `).join('');
   }
