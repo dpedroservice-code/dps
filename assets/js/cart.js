@@ -35,7 +35,7 @@
     if (!product || !Number(product.promo || product.price)) { alert('Preço sob consulta. Contacte a equipa para confirmar o valor antes de encomendar.'); return; }
     const items = loadCart();
     const idx = items.findIndex(i => i.id === product.id);
-    const price = product.promo || product.price;
+    const price = window.DPEDRO_PRICING ? window.DPEDRO_PRICING.discountSalePrice(product.price,{promoEligible:product.promoEligible!==false}) : (product.promo || product.price);
     if (idx > -1) {
       items[idx].qty = Math.min(product.stock, items[idx].qty + qty);
     } else {
