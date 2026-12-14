@@ -44,7 +44,8 @@
         name: product.name,
         price,
         image: product.image,
-        qty: Math.min(product.stock, qty)
+        qty: Math.min(product.stock, qty),
+        includeLabor: false
       });
     }
     saveCart(items);
@@ -81,6 +82,8 @@
           <div class="cart-item-info">
             <h4>${escapeHtml(i.name)}</h4>
             <div class="price">${fmtKz(i.price)}</div>
+            <label style="display:block;font-size:.78rem;margin:.35rem 0;"><input type="checkbox" ${i.includeLabor ? 'checked' : ''} onchange="DPEDRO_CART.toggleLabor(${i.id},this.checked)"> Incluir mão de obra (25% desconto por compra na loja)</label>
+            ${i.includeLabor ? `<small>Mão de obra: ${fmtKz(window.DPEDRO_PRICING?.labor(i.price,'store').total || 0)}</small>` : ''}
             <div class="cart-item-qty">
               <button onclick="DPEDRO_CART.changeQty(${i.id},-1)">−</button>
               <span>${i.qty}</span>
@@ -91,7 +94,7 @@
         </div>
       `).join('');
     }
-    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const total = items.reduce((s, i) => s + (i.price + (i.includeLabor ? (window.DPEDRO_PRICING?.labor(i.price,'store').total || 0) : 0)) * i.qty, 0);
     if (totalEl) totalEl.textContent = fmtKz(total);
   }
 
@@ -122,9 +125,9 @@
   function checkoutWhatsApp() {
     const items = loadCart();
     if (!items.length) { alert('Carrinho vazio'); return; }
-    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const total = items.reduce((s, i) => s + (i.price + (i.includeLabor ? (window.DPEDRO_PRICING?.labor(i.price,'store').total || 0) : 0)) * i.qty, 0);
     let msg = '*PEDIDO — D.PEDRO SOLUÇÕES*\n\n';
-    items.forEach(i => { msg += `• ${i.name} (x${i.qty}) — ${fmtKz(i.price * i.qty)}\n`; });
+    items.forEach(i => { const labor=i.includeLabor?(window.DPEDRO_PRICING?.labor(i.price,'store').total||0):0; msg += `• ${i.name} (x${i.qty}) — Produto: ${fmtKz(i.price*i.qty)}${labor?` | Mão de obra com desconto: ${fmtKz(labor*i.qty)}`:''}\n`; });
     msg += `\n*TOTAL:* ${fmtKz(total)}`;
     saveOrder('WhatsApp', items, total);
     if (typeof gtag === 'function') gtag('event', 'purchase', { value: total, currency: 'AOA' });
@@ -138,7 +141,7 @@
     if (!items.length) { alert('Carrinho vazio'); return; }
     const total = items.reduce((s, i) => s + i.price * i.qty, 0);
     let body = 'PEDIDO — D.PEDRO SOLUÇÕES\n\n';
-    items.forEach(i => { body += `${i.name} (x${i.qty}) — ${fmtKz(i.price * i.qty)}\n`; });
+    items.forEach(i => { const labor=i.includeLabor?(window.DPEDRO_PRICING?.labor(i.price,'store').total||0):0; body += `${i.name} (x${i.qty}) — Produto: ${fmtKz(i.price*i.qty)}${labor?` | Mão de obra com desconto: ${fmtKz(labor*i.qty)}`:''}\n`; });
     body += `\nTOTAL: ${fmtKz(total)}`;
     saveOrder('Email', items, total);
     window.location.href = `mailto:${EMAIL}?subject=Pedido%20D.PEDRO&body=${encodeURIComponent(body)}`;
@@ -162,6 +165,7 @@
     add: addToCart,
     remove: removeFromCart,
     changeQty,
+    toggleLabor: function(id,checked){const items=loadCart();const item=items.find(x=>x.id===id);if(item){item.includeLabor=!!checked;saveCart(items);renderCart();}},
     render: renderCart,
     open: openCart,
     close: closeCart,
