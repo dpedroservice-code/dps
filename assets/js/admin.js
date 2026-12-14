@@ -166,14 +166,15 @@
     const id = document.getElementById('formId').value;
     const name = document.getElementById('formName').value.trim();
     const price = parseInt(document.getElementById('formPrice').value);
-    if (!name || !price) { alert('Preencha nome e preço'); return; }
+    const status = document.getElementById('formStatus')?.value || 'rascunho';
+    if (!name || (!price && status === 'publicado')) { alert('Indique o nome e um preço válido para publicar. Rascunhos podem ficar sem preço.'); return; }
 
     const data = {
       name,
       category: document.getElementById('formCategory').value,
-      status: document.getElementById('formStatus')?.value || 'rascunho',
+      status,
       brand: document.getElementById('formBrand').value.trim(),
-      price,
+      price: Number.isFinite(price) && price > 0 ? price : null,
       promo: parseInt(document.getElementById('formPromo').value) || null,
       stock: parseInt(document.getElementById('formStock').value) || 0,
       warranty: document.getElementById('formWarranty').value.trim(),
