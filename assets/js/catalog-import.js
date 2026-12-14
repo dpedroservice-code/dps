@@ -35,6 +35,7 @@
   }
   async function read(file) {
     const ext=file.name.toLowerCase().split(".").pop();
+    if(ext==="json") { const data=JSON.parse(await file.text()); if(!Array.isArray(data.products)) throw Error("JSON sem lista products."); return data.products.map(p=>({...p,price:null,supplierCost:null,stock:0,status:"rascunho",priceConfirmed:false,stockConfirmed:false})); }
     if(ext==="csv") return parse(csvRows(await file.text()));
     if(ext==="xlsx"||ext==="xls") {
       if(!window.XLSX) throw Error("Leitor Excel indisponível.");
@@ -54,6 +55,7 @@
   }
   function esc(v){return String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
   window.DPEDRO_IMPORT={
+    loadHanko:async function(){try{const response=await fetch("assets/data/fornecedores/hanko-solar.json",{cache:"no-store"});if(!response.ok)throw Error("Catálogo Hanko indisponível.");const data=await response.json();pending=data.products.map(p=>({...p,price:null,supplierCost:null,stock:0,status:"rascunho",priceConfirmed:false,stockConfirmed:false}));el("importPreview").innerHTML="<p>"+pending.length+" modelos Hanko encontrados; todos sem preço e stock confirmados.</p><ul>"+pending.map(p=>"<li>"+p.name+" — bateria "+p.batteryCapacityKWh+" kWh; "+p.panelRangeW+"</li>").join("")+"</ul>";el("importCommit").disabled=!pending.length;el("importStatus").textContent="Dados técnicos extraídos dos PDFs. Aguarda preços e disponibilidade do fornecedor.";}catch(e){el("importStatus").textContent=e.message;}},
     preview:async function(){
       const file=el("supplierFile")?.files?.[0]; if(!file){el("importStatus").textContent="Selecione um ficheiro.";return;}
       el("importStatus").textContent="A analisar ficheiro…";
