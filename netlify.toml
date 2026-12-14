@@ -21,7 +21,7 @@
     Service-Worker-Allowed = "/"
 
 [[headers]]
-  for = "/manifest.webmanifest"
+  for = "/manifest.webmanifest.json"
   [headers.values]
     Content-Type = "application/manifest+json"
     Cache-Control = "public, max-age=3600"
