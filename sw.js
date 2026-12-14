@@ -1,14 +1,14 @@
 'use strict';
 
-const CACHE_VERSION = 'v2.0.0';
+const CACHE_VERSION = 'v1.1.0';
 const STATIC_CACHE = `dpedro-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `dpedro-dynamic-${CACHE_VERSION}`;
 
 const PRECACHE = [
-    './', './index.html', './loja.html', './erp.html', './contactos.html',
-    './admin.html', './offline.html', './manifest.webmanifest',
-    './assets/css/style.css',
-    './assets/js/products.js', './assets/js/cart.js', './assets/js/admin.js', './assets/js/pwa.js',
+    './', './index.html', './loja-virtual.html', './catalogo.html', './empresa.html',
+    './admin.html', './offline.html', './manifest.webmanifest.json',
+    './assets/css/style.css', './assets/css/home.css',
+    './assets/js/products.js', './assets/js/db.js', './assets/js/cart.js', './assets/js/admin.js', './assets/js/pwa.js',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
 ];
 
