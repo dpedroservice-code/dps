@@ -17,8 +17,24 @@
     { id: 'telecom',     name: 'Telecomunicações',         icon: 'fa-satellite-dish' },
     { id: 'rastreio',    name: 'Rastreamento & Proteção',  icon: 'fa-map-marker-alt' },
     { id: 'servicos',    name: 'Serviços Empresariais',    icon: 'fa-briefcase' },
-    { id: 'siderurgia',  name: 'Produtos Siderúrgicos',   icon: 'fa-industry' }
+    { id: 'siderurgia',  name: 'Produtos Siderúrgicos',   icon: 'fa-industry' },
+    { id: 'seguranca', name: 'Segurança Eletrónica', icon: 'fa-shield-halved', image: 'assets/catalogo/produtos/cctv-seguranca.svg' },
+    { id: 'eletrico', name: 'Material Elétrico', icon: 'fa-bolt', image: 'assets/catalogo/produtos/energia.svg' },
+    { id: 'interiores', name: 'Decoração & Interiores', icon: 'fa-couch', image: 'assets/catalogo/produtos/decoracao-interiores.svg' }
   ];
+
+  const STORAGE_CATEGORIES = 'dpedro_categories_v1';
+  function loadCategories() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_CATEGORIES) || 'null');
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (_) {}
+    return JSON.parse(JSON.stringify(categories));
+  }
+  function saveCategories(list) {
+    localStorage.setItem(STORAGE_CATEGORIES, JSON.stringify(list));
+    window.DPEDRO_DB.categories = list;
+  }
 
   /* Gerador de 100 produtos — distribui pelas 7 categorias */
   const seedProducts = (() => {
