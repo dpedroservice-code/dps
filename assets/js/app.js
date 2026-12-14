@@ -10,6 +10,9 @@
   let currentDetailProduct = null;
   let currentQty = 1;
 
+  function salePrice(p) { return window.DPEDRO_PRICING ? window.DPEDRO_PRICING.discountSalePrice(p.price,{promoEligible:p.promoEligible!==false}) : (p.promo || p.price); }
+  function hasSeasonalPromo(p) { return !!(window.DPEDRO_PRICING?.activePromo() && p.price > 0); }
+
   function escapeHtml(s) {
     const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML;
   }
@@ -31,7 +34,7 @@
   function renderFeatured() {
     const grid = document.getElementById('featuredProducts');
     if (!grid) return;
-    const featured = products.filter(p => p.status === 'publicado' && p.promo && p.promo < p.price).slice(0, 8);
+    const featured = products.filter(p => p.status === 'publicado' && ((p.promo && p.promo < p.price) || hasSeasonalPromo(p))).slice(0, 8);
     grid.innerHTML = featured.map(productCardHTML).join('');
   }
 
@@ -62,8 +65,8 @@
 
   // ============ PRODUTOS ============
   function productCardHTML(p) {
-    const price = p.promo || p.price;
-    const hasPromo = p.promo && p.promo < p.price;
+    const price = salePrice(p);
+    const hasPromo = (p.promo && p.promo < p.price) || hasSeasonalPromo(p);
     const inStock = p.stock > 0;
     const catName = window.DPEDRO_DB.categories.find(c => c.id === p.category)?.name || p.category;
     return `
@@ -107,11 +110,11 @@
       const isPublished = p.status === 'publicado';
       const matchCat = currentCategory === 'all' || p.category === currentCategory;
       const matchSearch = p.name.toLowerCase().includes(search) || (p.specs || '').toLowerCase().includes(search);
-      const matchOffer = !showOnlyOffers || (p.promo && p.promo < p.price);
+      const matchOffer = !showOnlyOffers || ((p.promo && p.promo < p.price) || hasSeasonalPromo(p));
       return isPublished && matchCat && matchSearch && matchOffer;
     });
-    if (sort === 'price-asc')  filtered.sort((a, b) => (a.promo || a.price) - (b.promo || b.price));
-    if (sort === 'price-desc') filtered.sort((a, b) => (b.promo || b.price) - (a.promo || a.price));
+    if (sort === 'price-asc')  filtered.sort((a, b) => salePrice(a) - salePrice(b));
+    if (sort === 'price-desc') filtered.sort((a, b) => salePrice(b) - salePrice(a));
     if (sort === 'name')       filtered.sort((a, b) => a.name.localeCompare(b.name));
     if (!filtered.length) {
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);"><i class="fas fa-search" style="font-size:3rem;margin-bottom:1rem;display:block;"></i>Nenhum produto encontrado.</div>';
