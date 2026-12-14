@@ -139,7 +139,7 @@
   function checkoutEmail() {
     const items = loadCart();
     if (!items.length) { alert('Carrinho vazio'); return; }
-    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const total = items.reduce((s, i) => s + (i.price + (i.includeLabor ? (window.DPEDRO_PRICING?.labor(i.price,'store').total || 0) : 0)) * i.qty, 0);
     let body = 'PEDIDO — D.PEDRO SOLUÇÕES\n\n';
     items.forEach(i => { const labor=i.includeLabor?(window.DPEDRO_PRICING?.labor(i.price,'store').total||0):0; body += `${i.name} (x${i.qty}) — Produto: ${fmtKz(i.price*i.qty)}${labor?` | Mão de obra com desconto: ${fmtKz(labor*i.qty)}`:''}\n`; });
     body += `\nTOTAL: ${fmtKz(total)}`;
