@@ -7,7 +7,7 @@
   const norm = v => text(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function money(v) {
     const raw = text(v).replace(/[^0-9,.-]/g, "").replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", ".");
-    const n = Number(raw); return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+    const n = Number(raw); return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0;
   }
   function parse(rows) {
     if (!rows.length) return [];
