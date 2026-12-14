@@ -122,14 +122,14 @@
         name: src.name + suffix,
         category: src.cat,
         brand: src.brand,
-        price: src.price,
-        promo: src.promo,
-        stock: src.stock,
+        price: 0,
+        promo: null,
+        stock: 0,
         warranty: '1 ano',
-        image: `assets/${id}.png`,
+        image: src.cat === 'energia' ? 'assets/catalogo/produtos/energia.svg' : src.cat === 'informatica' ? 'assets/catalogo/produtos/informatica.svg' : src.cat === 'grafica' ? 'assets/catalogo/produtos/decoracao-interiores.svg' : 'assets/catalogo/produtos/cctv-seguranca.svg',
         specs: src.specs,
         description: src.desc,
-        status: 'publicado',          // publicado | rascunho | partilhado
+        status: 'rascunho',          // publicar apenas após validar preço, fornecedor e stock
         shared: false,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
@@ -144,7 +144,7 @@
       const raw = localStorage.getItem(STORAGE_PRODUCTS);
       if (raw) {
         const p = JSON.parse(raw);
-        if (Array.isArray(p) && p.length === 100) return p;
+        if (Array.isArray(p) && p.length === 100) { const oldDemo = p.every((item, index) => item.id === index + 1 && item.image === 'assets/' + (index + 1) + '.png'); if (oldDemo) { const safe = JSON.parse(JSON.stringify(seedProducts)); localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(safe)); return safe; } return p; }
       }
     } catch (e) {}
     return JSON.parse(JSON.stringify(seedProducts));
