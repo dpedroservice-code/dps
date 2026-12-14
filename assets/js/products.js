@@ -122,7 +122,7 @@
         name: src.name + suffix,
         category: src.cat,
         brand: src.brand,
-        price: 0,
+        price: null,
         promo: null,
         stock: 0,
         warranty: '1 ano',
@@ -153,7 +153,7 @@
     localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(list));
   }
   function fmtKz(n) {
-    return 'Kz ' + Number(n || 0).toLocaleString('pt-AO');
+    return n == null || Number(n) <= 0 ? 'Sob consulta' : 'Kz ' + Number(n).toLocaleString('pt-AO');
   }
 
   window.DPEDRO_DB = {
