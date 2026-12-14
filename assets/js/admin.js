@@ -329,11 +329,17 @@
     if (!window.DPEDRO_PRICING) return;
     const c=window.DPEDRO_PRICING.config();
     const n=id=>Number(document.getElementById(id).value);
-    const next={...c,marginPercent:n('marginPercent'),promoPercent:n('promoPercent'),promoEnabled:document.getElementById('promoEnabled').checked,promoStart:document.getElementById('promoStart').value,promoEnd:document.getElementById('promoEnd').value,laborExternalPercent:n('laborExternalPercent'),laborStoreDiscountPercent:n('laborStoreDiscountPercent')};
+    const next={...c,marginPercent:n('marginPercent'),promoPercent:n('promoPercent'),promoEnabled:document.getElementById('promoEnabled').checked,promoStart:document.getElementById('promoStart').value,promoEnd:document.getElementById('promoEnd').value,laborExternalPercent:n('laborExternalPercent'),laborStoreDiscountPercent:n('laborStoreDiscountPercent'),deliveryRatePerKm:document.getElementById('deliveryRatePerKm').value===''?null:n('deliveryRatePerKm'),deliveryBaseFee:n('deliveryBaseFee')};
     if(next.marginPercent<0||next.promoPercent<0||next.promoPercent>100||next.laborExternalPercent<0||next.laborStoreDiscountPercent<0||next.laborStoreDiscountPercent>100){showToast('Verifique as percentagens.');return;}
     window.DPEDRO_PRICING.save(next);
     document.getElementById('pricingPreview').textContent='Regras guardadas neste navegador. Custo Kz 100.000 → venda Kz '+window.DPEDRO_PRICING.product(100000).regularPrice.toLocaleString('pt-AO')+'.';
     showToast('Regras comerciais guardadas.');
+  }
+  function calculateDelivery() {
+    const c=window.DPEDRO_PRICING.config(),km=Number(document.getElementById('deliveryDistance').value),rate=Number(document.getElementById('deliveryRatePerKm').value),base=Number(document.getElementById('deliveryBaseFee').value||0);
+    if(document.getElementById('deliveryRatePerKm').value===''||!Number.isFinite(km)||km<0){document.getElementById('deliveryCalcResult').textContent='Defina uma taxa por km e uma distância válida.';return;}
+    const amount=window.DPEDRO_PRICING.delivery(km,rate,base);
+    document.getElementById('deliveryCalcResult').textContent='Deslocação local estimada: '+window.DPEDRO_PRICING.format(amount)+'. Confirme a distância real antes de apresentar ao cliente.';
   }
   function calculateLabor() {
     const amount=Number(document.getElementById('laborProductPrice').value);
@@ -345,7 +351,7 @@
   function loadPricingForm() {
     if(!window.DPEDRO_PRICING)return;
     const c=window.DPEDRO_PRICING.config();
-    Object.entries({marginPercent:c.marginPercent,promoPercent:c.promoPercent,promoEnabled:c.promoEnabled,promoStart:c.promoStart,promoEnd:c.promoEnd,laborExternalPercent:c.laborExternalPercent,laborStoreDiscountPercent:c.laborStoreDiscountPercent}).forEach(([id,v])=>{const e=document.getElementById(id);if(e){if(e.type==='checkbox')e.checked=!!v;else e.value=v??'';}});
+    Object.entries({marginPercent:c.marginPercent,promoPercent:c.promoPercent,promoEnabled:c.promoEnabled,promoStart:c.promoStart,promoEnd:c.promoEnd,laborExternalPercent:c.laborExternalPercent,laborStoreDiscountPercent:c.laborStoreDiscountPercent,deliveryRatePerKm:c.deliveryRatePerKm??'',deliveryBaseFee:c.deliveryBaseFee??0}).forEach(([id,v])=>{const e=document.getElementById(id);if(e){if(e.type==='checkbox')e.checked=!!v;else e.value=v??'';}});
   }
 
   // ---------- SWITCH TABS ----------
