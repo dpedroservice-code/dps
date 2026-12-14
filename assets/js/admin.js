@@ -158,17 +158,36 @@
       document.getElementById('formCategory').value = 'informatica';
       if (selStatus) selStatus.value = 'rascunho';
     }
+    const preview=document.getElementById('formImagePreview');
+    if(preview){const src=document.getElementById('formImage').value;preview.src=src||'';preview.style.display=src?'block':'none';}
+    const fileInput=document.getElementById('formImageFile');if(fileInput)fileInput.value='';
     document.getElementById('formModal').classList.add('active');
   }
   function closeForm() { document.getElementById('formModal').classList.remove('active'); }
 
-  function saveForm() {
+  function readImageFile(file) {
+    return new Promise((resolve,reject)=>{
+      if(!file){resolve('');return;}
+      if(!file.type.startsWith('image/')){reject(new Error('Selecione um ficheiro de imagem.'));return;}
+      if(file.size>1200000){reject(new Error('Imagem demasiado grande. Use uma imagem até 1,2 MB.'));return;}
+      const reader=new FileReader();
+      reader.onload=()=>resolve(String(reader.result||''));
+      reader.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function saveForm() {
     const id = document.getElementById('formId').value;
     const name = document.getElementById('formName').value.trim();
     const price = parseInt(document.getElementById('formPrice').value);
     const status = document.getElementById('formStatus')?.value || 'rascunho';
     if (!name || (!price && status === 'publicado')) { alert('Indique o nome e um preço válido para publicar. Rascunhos podem ficar sem preço.'); return; }
 
+    let uploadedImage = '';
+    try { uploadedImage = await readImageFile(document.getElementById('formImageFile')?.files?.[0]); }
+    catch (error) { alert(error.message); return; }
+    const selectedCategory = window.DPEDRO_DB.categories.find(c => c.id === document.getElementById('formCategory').value);
     const data = {
       name,
       category: document.getElementById('formCategory').value,
@@ -178,8 +197,8 @@
       promo: parseInt(document.getElementById('formPromo').value) || null,
       stock: parseInt(document.getElementById('formStock').value) || 0,
       warranty: document.getElementById('formWarranty').value.trim(),
-      image: document.getElementById('formImage').value.trim() ||
-             `assets/${(products.length % 100) + 1}.png`,
+      image: uploadedImage || document.getElementById('formImage').value.trim() ||
+             (selectedCategory?.image || 'assets/catalogo/produtos/informatica.svg'),
       specs: document.getElementById('formSpecs').value.trim(),
       description: document.getElementById('formDescription').value.trim(),
       updatedAt: new Date().toISOString()
@@ -266,6 +285,36 @@
     products = window.DPEDRO_DB.loadProducts();
     renderAdmin();
     showToast('🔄 Dados restaurados');
+  }
+
+  // ---------- CATEGORIAS ---------- 
+  function renderCategories() {
+    const list=document.getElementById('categoriesAdminList');if(!list)return;
+    const cats=window.DPEDRO_DB.loadCategories();
+    list.innerHTML=cats.filter(x=>x.id!=='all').map(x=>`<div style="display:flex;align-items:center;gap:.8rem;padding:.75rem;border:1px solid var(--border);border-radius:.7rem;margin:.5rem 0;background:var(--card);">
+      <img src="${escapeHtml(x.image||'assets/catalogo/produtos/informatica.svg')}" alt="" style="width:54px;height:48px;object-fit:contain">
+      <div style="flex:1"><strong>${escapeHtml(x.name)}</strong><small style="display:block;color:var(--text-muted)">${escapeHtml(x.id)}</small></div>
+      <button class="btn btn-secondary" type="button" onclick="ADMIN.editCategory('${escapeHtml(x.id)}')">Editar</button>
+      <button class="btn btn-danger" type="button" onclick="ADMIN.deleteCategory('${escapeHtml(x.id)}')">Eliminar</button>
+    </div>`).join('');
+  }
+  function clearCategoryForm(){['categoryName','categoryId','categoryIcon','categoryImage'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});const file=document.getElementById('categoryImageFile');if(file)file.value='';}
+  function editCategory(id){const c=window.DPEDRO_DB.loadCategories().find(x=>x.id===id);if(!c)return;setVal('categoryName',c.name);setVal('categoryId',c.id);setVal('categoryIcon',c.icon||'');setVal('categoryImage',c.image||'');}
+  async function saveCategory(){
+    const name=document.getElementById('categoryName').value.trim(),id=document.getElementById('categoryId').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'-');
+    if(!name||!id){showToast('Indique o nome e identificador da categoria.');return;}
+    const cats=window.DPEDRO_DB.loadCategories(),old=cats.find(x=>x.id===id);
+    if(!old&&cats.some(x=>x.id===id)){showToast('Este identificador já existe.');return;}
+    let image=document.getElementById('categoryImage').value.trim();
+    try{image=await readImageFile(document.getElementById('categoryImageFile')?.files?.[0])||image;}catch(e){showToast(e.message);return;}
+    const item={id,name,icon:document.getElementById('categoryIcon').value.trim()||'fa-folder',image:image||(old?.image||'assets/catalogo/produtos/informatica.svg')};
+    if(old){const i=cats.findIndex(x=>x.id===id);cats[i]=item;}else cats.push(item);
+    window.DPEDRO_DB.saveCategories(cats);clearCategoryForm();renderCategories();showToast('Categoria guardada neste navegador.');
+  }
+  function deleteCategory(id){
+    if(products.some(p=>p.category===id)){showToast('Não pode eliminar: existem produtos nesta categoria. Edite os produtos primeiro.');return;}
+    if(!confirm('Eliminar esta categoria?'))return;
+    window.DPEDRO_DB.saveCategories(window.DPEDRO_DB.loadCategories().filter(x=>x.id!==id));renderCategories();showToast('Categoria eliminada.');
   }
 
   // ---------- ERP TAB ----------
@@ -363,6 +412,7 @@
     if (tab === 'orders') renderOrders();
     if (tab === 'erp') renderErp();
     if (tab === 'tools') loadPricingForm();
+    if (tab === 'categories') renderCategories();
   }
 
   function renderOrders() {
@@ -403,6 +453,7 @@
       } catch (_) { sessionStorage.removeItem('dpedro_admin_token'); }
     }
     document.getElementById('formModal')?.addEventListener('click', e => { if (e.target.id === 'formModal') closeForm(); });
+    document.getElementById('formImage')?.addEventListener('input',e=>{const p=document.getElementById('formImagePreview');if(p){p.src=e.target.value;p.style.display=e.target.value?'block':'none';}});
   });
 
   window.ADMIN = {
@@ -411,7 +462,7 @@
     toggleStatus, deleteProduct, shareProduct,
     exportAll, resetAll, switchTab, savePricing, calculateLabor, calculateDelivery,
     renderErp, saveErpConfig, togglePlugin, syncProducts,
-    renderOrders
+    renderOrders, saveCategory, editCategory, deleteCategory, clearCategoryForm, renderCategories
   };
   window.doLogin = doLogin;
   window.openForm = openForm;
