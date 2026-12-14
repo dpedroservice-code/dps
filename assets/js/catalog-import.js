@@ -47,6 +47,8 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise, lines=[];
       for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),content=await page.getTextContent(),map=new Map();content.items.forEach(item=>{const y=Math.round(item.transform[5]);map.set(y,(map.get(y)||"")+" "+item.str);});lines.push(...Array.from(map.values()));}
+      const acail=lines.map(line=>line.trim()).map(line=>{const m=line.match(/^(\S+)\s{2,}(.+?)\s{2,}(\d{2}-\d{2}-\d{4})\s+(\S+)\s+([\d ]+,\d{2})$/);return m?{code:m[1],name:m[2].trim(),date:m[3],unit:m[4],supplierCost:money(m[5])}:null;}).filter(Boolean);
+      if(acail.length) return acail.map((p,i)=>({name:p.name,brand:"Acail",supplierCode:p.code,supplierCost:p.supplierCost,price:Math.round(p.supplierCost*1.25),unit:p.unit,category:"siderurgia",stock:0,promo:null,status:"rascunho",priceConfirmed:false,stockConfirmed:false,image:"assets/catalogo/produtos/siderurgia.svg",description:"Preço conforme Tabela Geral de Preços 2026, sem IVA; confirmar disponibilidade e validade.",importSource:"Acail — Tabela de Preços 2026",importRow:i+1,createdAt:new Date().toISOString()}));
       const rows=lines.map(line=>line.trim().split(/\s{2,}|\t/).filter(Boolean));
       if(rows.length<2) throw Error("PDF digitalizado ou sem tabela reconhecível. Converta para Excel/CSV; OCR não está ativo.");
       return parse(rows);
