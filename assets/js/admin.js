@@ -335,6 +335,13 @@
     document.getElementById('pricingPreview').textContent='Regras guardadas neste navegador. Custo Kz 100.000 → venda Kz '+window.DPEDRO_PRICING.product(100000).regularPrice.toLocaleString('pt-AO')+'.';
     showToast('Regras comerciais guardadas.');
   }
+  function calculateLabor() {
+    const amount=Number(document.getElementById('laborProductPrice').value);
+    const source=document.getElementById('laborProductSource').value;
+    if(!amount||amount<=0){document.getElementById('laborCalcResult').textContent='Introduza um preço de produto válido.';return;}
+    const r=window.DPEDRO_PRICING.labor(amount,source);
+    document.getElementById('laborCalcResult').textContent=(source==='store'?'Produto comprado na loja: ':'Produto comprado fora: ')+'Mão de obra base '+r.percent+'% = '+window.DPEDRO_PRICING.format(r.gross)+'. '+(r.discount?'Desconto 25% = '+window.DPEDRO_PRICING.format(r.discount)+'. ':'')+'Total de mão de obra: '+window.DPEDRO_PRICING.format(r.total)+'.';
+  }
   function loadPricingForm() {
     if(!window.DPEDRO_PRICING)return;
     const c=window.DPEDRO_PRICING.config();
