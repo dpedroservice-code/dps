@@ -144,7 +144,7 @@
       const raw = localStorage.getItem(STORAGE_PRODUCTS);
       if (raw) {
         const p = JSON.parse(raw);
-        if (Array.isArray(p) && p.length === 100) { const oldDemo = p.every((item, index) => item.id === index + 1 && item.image === 'assets/' + (index + 1) + '.png'); if (oldDemo) { const safe = JSON.parse(JSON.stringify(seedProducts)); localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(safe)); return safe; } return p; }
+        if (Array.isArray(p) && p.length === 100) { const oldDemo = p.every((item, index) => item.id === index + 1 && item.name === seedProducts[index].name && item.price === seedProducts[index].price && item.stock === seedProducts[index].stock && item.image === 'assets/' + (index + 1) + '.png'); if (oldDemo) { const safe = JSON.parse(JSON.stringify(seedProducts)); localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(safe)); return safe; } return p; }
       }
     } catch (e) {}
     return JSON.parse(JSON.stringify(seedProducts));
