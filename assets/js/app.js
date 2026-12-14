@@ -129,8 +129,8 @@
     if (!p) return;
     currentDetailProduct = p;
     currentQty = 1;
-    const price = p.promo || p.price;
-    const hasPromo = p.promo && p.promo < p.price;
+    const price = salePrice(p);
+    const hasPromo = (p.promo && p.promo < p.price) || hasSeasonalPromo(p);
     const inStock = p.stock > 0;
     const catName = window.DPEDRO_DB.categories.find(c => c.id === p.category)?.name || p.category;
 
