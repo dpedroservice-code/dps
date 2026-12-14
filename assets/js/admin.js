@@ -5,7 +5,6 @@
 'use strict';
 
 (function () {
-  const ADMIN_PASSWORD = 'dpedro2026';
   const STORAGE_ORDERS = 'dpedro_orders';
 
   let products = [];
@@ -24,22 +23,23 @@
   }
 
   // ---------- LOGIN ----------
-  function doLogin() {
-    const pass = document.getElementById('adminPassword')?.value;
-    if (pass === ADMIN_PASSWORD) {
-      localStorage.setItem('dpedro_admin', 'true');
+  async function doLogin() {
+    const pass = document.getElementById('adminPassword')?.value || '';
+    const error = document.getElementById('loginError');
+    try {
+      const response = await fetch('/.netlify/functions/admin-auth', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:pass}) });
+      const result = await response.json();
+      if (!response.ok || !result.token) throw new Error(result.error || 'Credenciais inválidas.');
+      sessionStorage.setItem('dpedro_admin_token', result.token);
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'block';
       products = window.DPEDRO_DB.loadProducts();
       renderAdmin();
-      showToast('✅ Login efetuado');
-    } else {
-      const e = document.getElementById('loginError');
-      if (e) e.textContent = '❌ Senha incorreta';
-    }
+      showToast('Login efetuado.');
+    } catch (e) { if (error) error.textContent = e.message || 'Não foi possível autenticar.'; }
   }
   function logout() {
-    localStorage.removeItem('dpedro_admin');
+    sessionStorage.removeItem('dpedro_admin_token');
     location.reload();
   }
 
@@ -360,18 +360,19 @@
   }
 
   // ---------- INIT ----------
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
     products = window.DPEDRO_DB.loadProducts();
-    if (localStorage.getItem('dpedro_admin') === 'true') {
-      const ls = document.getElementById('loginScreen');
-      const ap = document.getElementById('adminPanel');
-      if (ls) ls.style.display = 'none';
-      if (ap) ap.style.display = 'block';
-      renderAdmin();
+    const token = sessionStorage.getItem('dpedro_admin_token');
+    if (token) {
+      try {
+        const response = await fetch('/.netlify/functions/admin-auth', { headers:{ Authorization:'Bearer '+token } });
+        if (response.ok) {
+          const ls=document.getElementById('loginScreen'), ap=document.getElementById('adminPanel');
+          if(ls) ls.style.display='none'; if(ap) ap.style.display='block'; renderAdmin();
+        } else sessionStorage.removeItem('dpedro_admin_token');
+      } catch (_) { sessionStorage.removeItem('dpedro_admin_token'); }
     }
-    document.getElementById('formModal')?.addEventListener('click', e => {
-      if (e.target.id === 'formModal') closeForm();
-    });
+    document.getElementById('formModal')?.addEventListener('click', e => { if (e.target.id === 'formModal') closeForm(); });
   });
 
   window.ADMIN = {
