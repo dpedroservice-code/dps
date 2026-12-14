@@ -10,7 +10,7 @@
   let currentDetailProduct = null;
   let currentQty = 1;
 
-  function salePrice(p) { return window.DPEDRO_PRICING ? window.DPEDRO_PRICING.discountSalePrice(p.price,{promoEligible:p.promoEligible!==false}) : (p.promo || p.price); }
+  function salePrice(p) { const regular=Number(p.price)||0; const seasonal=!!window.DPEDRO_PRICING?.activePromo(); if(seasonal && window.DPEDRO_PRICING) return window.DPEDRO_PRICING.discountSalePrice(regular,{promoEligible:p.promoEligible!==false}); return Number(p.promo)>0 && Number(p.promo)<regular ? Number(p.promo) : regular; }
   function hasSeasonalPromo(p) { return !!(window.DPEDRO_PRICING?.activePromo() && p.price > 0); }
 
   function escapeHtml(s) {
@@ -190,7 +190,7 @@
   function buyDetailNow() {
     if (!currentDetailProduct) return;
     const p = currentDetailProduct;
-    const price = p.promo || p.price;
+    const price = salePrice(p);
     const msg = `*PEDIDO - D.PEDRO*\n\n*Produto:* ${p.name}\n*Qtd:* ${currentQty}\n*Preço:* ${window.DPEDRO_DB.fmtKz(price)}\n*Total:* ${window.DPEDRO_DB.fmtKz(price * currentQty)}\n\nAguardo confirmação.`;
     if (typeof gtag === 'function') gtag('event', 'purchase', { value: price * currentQty, currency: 'AOA' });
     window.open(`https://wa.me/244946299834?text=${encodeURIComponent(msg)}`, '_blank');
