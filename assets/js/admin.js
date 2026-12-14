@@ -325,6 +325,22 @@
     });
   }
 
+  function savePricing() {
+    if (!window.DPEDRO_PRICING) return;
+    const c=window.DPEDRO_PRICING.config();
+    const n=id=>Number(document.getElementById(id).value);
+    const next={...c,marginPercent:n('marginPercent'),promoPercent:n('promoPercent'),promoEnabled:document.getElementById('promoEnabled').checked,promoStart:document.getElementById('promoStart').value,promoEnd:document.getElementById('promoEnd').value,laborExternalPercent:n('laborExternalPercent'),laborStoreDiscountPercent:n('laborStoreDiscountPercent')};
+    if(next.marginPercent<0||next.promoPercent<0||next.promoPercent>100||next.laborExternalPercent<0||next.laborStoreDiscountPercent<0||next.laborStoreDiscountPercent>100){showToast('Verifique as percentagens.');return;}
+    window.DPEDRO_PRICING.save(next);
+    document.getElementById('pricingPreview').textContent='Regras guardadas neste navegador. Custo Kz 100.000 → venda Kz '+window.DPEDRO_PRICING.product(100000).regularPrice.toLocaleString('pt-AO')+'.';
+    showToast('Regras comerciais guardadas.');
+  }
+  function loadPricingForm() {
+    if(!window.DPEDRO_PRICING)return;
+    const c=window.DPEDRO_PRICING.config();
+    Object.entries({marginPercent:c.marginPercent,promoPercent:c.promoPercent,promoEnabled:c.promoEnabled,promoStart:c.promoStart,promoEnd:c.promoEnd,laborExternalPercent:c.laborExternalPercent,laborStoreDiscountPercent:c.laborStoreDiscountPercent}).forEach(([id,v])=>{const e=document.getElementById(id);if(e){if(e.type==='checkbox')e.checked=!!v;else e.value=v??'';}});
+  }
+
   // ---------- SWITCH TABS ----------
   function switchTab(tab, btn) {
     document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
@@ -333,6 +349,7 @@
     document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
     if (tab === 'orders') renderOrders();
     if (tab === 'erp') renderErp();
+    if (tab === 'tools') loadPricingForm();
   }
 
   function renderOrders() {
