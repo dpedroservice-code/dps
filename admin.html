@@ -148,6 +148,26 @@
     <!-- TAB FERRAMENTAS -->
     <div id="tabTools" class="admin-content" style="display:none;">
         <h2><i class="fas fa-tools"></i> Ferramentas</h2>
+        <section style="margin:1rem 0;padding:1.25rem;background:var(--card);border-radius:var(--radius);">
+          <h3>Regras comerciais e mão de obra</h3>
+          <p>Margem de venda aplicada sobre o custo de aquisição. Promoções são controladas pelo administrador.</p>
+          <div class="form-row">
+            <div class="form-group"><label>Margem de venda (%)</label><input id="marginPercent" type="number" min="0" max="300" value="25"></div>
+            <div class="form-group"><label>Promoção (%)</label><input id="promoPercent" type="number" min="0" max="100" value="15"></div>
+          </div>
+          <label><input id="promoEnabled" type="checkbox"> Ativar promoção sazonal</label>
+          <div class="form-row">
+            <div class="form-group"><label>Início</label><input id="promoStart" type="date"></div>
+            <div class="form-group"><label>Fim</label><input id="promoEnd" type="date"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Mão de obra base (% do produto)</label><input id="laborExternalPercent" type="number" min="0" max="300" value="50"></div>
+            <div class="form-group"><label>Desconto mão de obra compra na loja (%)</label><input id="laborStoreDiscountPercent" type="number" min="0" max="100" value="25"></div>
+          </div>
+          <p>Deslocação local: orçamento por distância. Transporte internacional: cotação separada do fornecedor/logística.</p>
+          <button class="btn btn-primary" type="button" onclick="ADMIN.savePricing()">Guardar regras comerciais</button>
+          <div id="pricingPreview" role="status" style="margin-top:.75rem;"></div>
+        </section>
         <div style="margin-top:1rem;">
             <div style="padding:1.2rem;background:var(--bg);border-radius:var(--radius);margin-bottom:1rem;">
                 <h4>Backup</h4>
