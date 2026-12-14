@@ -174,7 +174,9 @@
   }
 
   window.DPEDRO_DB = {
-    categories,
+    categories: loadCategories(),
+    loadCategories,
+    saveCategories,
     seedProducts,
     loadProducts,
     saveProducts,
