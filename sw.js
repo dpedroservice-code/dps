@@ -1,14 +1,14 @@
 'use strict';
 
-const CACHE_VERSION = 'v1.3.0';
+const CACHE_VERSION = 'v1.4.0';
 const STATIC_CACHE = `dpedro-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `dpedro-dynamic-${CACHE_VERSION}`;
 
 const PRECACHE = [
-    './', './index.html', './loja-virtual.html', './catalogo.html', './empresa.html',
+    './', './index.html', './solucoes.html', './loja-virtual.html', './catalogo.html', './empresa.html',
     './admin.html', './offline.html', './manifest.webmanifest.json',
     './assets/css/style.css', './assets/css/home.css', './assets/css/services.css',
-    './assets/js/products.js', './assets/js/pricing.js', './assets/js/service-quotes.js', './assets/js/db.js', './assets/js/cart.js', './assets/js/admin.js', './assets/js/pwa.js', './assets/js/catalog-import.js', './assets/data/fornecedores/hanko-solar.json', './assets/catalogo/produtos/siderurgia.svg',
+    './assets/js/products.js', './assets/js/app.js', './assets/js/pricing.js', './assets/js/service-quotes.js', './assets/js/db.js', './assets/js/cart.js', './assets/js/admin.js', './assets/js/pwa.js', './assets/js/catalog-import.js', './assets/data/fornecedores/hanko-solar.json', './assets/catalogo/produtos/siderurgia.svg', './assets/catalogo/produtos/cctv-seguranca.svg', './assets/catalogo/produtos/energia.svg', './assets/catalogo/produtos/informatica.svg', './assets/catalogo/produtos/decoracao-interiores.svg', './assets/catalogo/produtos/alarme.svg', './assets/catalogo/produtos/controlo-acesso.svg', './assets/catalogo/produtos/protecao-perimetral.svg', './assets/catalogo/produtos/deteccao-incendio.svg', './assets/catalogo/produtos/instalacoes-eletricas.svg', './assets/catalogo/produtos/web-digital.svg', './assets/catalogo/produtos/telecomunicacoes.svg', './assets/catalogo/produtos/design-grafico.svg',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
 ];
 
