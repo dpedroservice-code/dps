@@ -16,7 +16,8 @@
     { id: 'papelaria',   name: 'Papelaria & Escritório',   icon: 'fa-pen' },
     { id: 'telecom',     name: 'Telecomunicações',         icon: 'fa-satellite-dish' },
     { id: 'rastreio',    name: 'Rastreamento & Proteção',  icon: 'fa-map-marker-alt' },
-    { id: 'servicos',    name: 'Serviços Empresariais',    icon: 'fa-briefcase' }
+    { id: 'servicos',    name: 'Serviços Empresariais',    icon: 'fa-briefcase' },
+    { id: 'siderurgia',  name: 'Produtos Siderúrgicos',   icon: 'fa-industry' }
   ];
 
   /* Gerador de 100 produtos — distribui pelas 7 categorias */
