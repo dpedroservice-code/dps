@@ -8,7 +8,7 @@ const PRECACHE = [
     './', './index.html', './loja-virtual.html', './catalogo.html', './empresa.html',
     './admin.html', './offline.html', './manifest.webmanifest.json',
     './assets/css/style.css', './assets/css/home.css',
-    './assets/js/products.js', './assets/js/db.js', './assets/js/cart.js', './assets/js/admin.js', './assets/js/pwa.js', './assets/js/catalog-import.js', './assets/data/fornecedores/hanko-solar.json',
+    './assets/js/products.js', './assets/js/pricing.js', './assets/js/db.js', './assets/js/cart.js', './assets/js/admin.js', './assets/js/pwa.js', './assets/js/catalog-import.js', './assets/data/fornecedores/hanko-solar.json',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
 ];
 
