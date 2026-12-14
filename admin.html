@@ -65,7 +65,7 @@
         <button class="admin-tab active" onclick="ADMIN.switchTab('products',this)"><i class="fas fa-box"></i> Produtos</button>
         <button class="admin-tab" onclick="ADMIN.switchTab('orders',this)"><i class="fas fa-receipt"></i> Pedidos</button>
         <button class="admin-tab" onclick="ADMIN.switchTab('erp',this)"><i class="fas fa-plug"></i> ERP & API</button>
-        <button class="admin-tab" onclick="ADMIN.switchTab('tools',this)"><i class="fas fa-tools"></i> Ferramentas</button><button class="admin-tab" onclick="ADMIN.switchTab('import',this)"><i class="fas fa-file-import"></i> Importar catálogo</button>
+        <button class="admin-tab" onclick="ADMIN.switchTab('categories',this)"><i class="fas fa-tags"></i> Categorias</button><button class="admin-tab" onclick="ADMIN.switchTab('tools',this)"><i class="fas fa-tools"></i> Ferramentas</button><button class="admin-tab" onclick="ADMIN.switchTab('import',this)"><i class="fas fa-file-import"></i> Importar catálogo</button>
     </div>
 
     <!-- TAB PRODUTOS -->
@@ -103,6 +103,16 @@
                 <tbody id="adminTableBody"></tbody>
             </table>
         </div>
+    </div>
+
+    <div id="tabCategories" class="admin-content" style="display:none;">
+      <h2><i class="fas fa-tags"></i> Categorias da loja</h2>
+      <p>Crie e organize categorias. A imagem pode ser escolhida do dispositivo ou indicada por caminho/URL. As alterações ficam guardadas neste navegador.</p>
+      <div class="form-row"><div class="form-group"><label>Nome da categoria</label><input id="categoryName" placeholder="Ex.: Segurança eletrónica"></div><div class="form-group"><label>Identificador (sem espaços)</label><input id="categoryId" placeholder="Ex.: seguranca"></div></div>
+      <div class="form-row"><div class="form-group"><label>Ícone Font Awesome</label><input id="categoryIcon" placeholder="fa-shield-halved"></div><div class="form-group"><label>Imagem (caminho ou URL)</label><input id="categoryImage" placeholder="assets/catalogo/produtos/cctv-seguranca.svg"></div></div>
+      <div class="form-group"><label>Ou carregar imagem do dispositivo</label><input id="categoryImageFile" type="file" accept="image/*"></div>
+      <button class="btn btn-success" type="button" onclick="ADMIN.saveCategory()">Guardar categoria</button> <button class="btn" type="button" onclick="ADMIN.clearCategoryForm()">Limpar</button>
+      <div id="categoriesAdminList" style="margin-top:1.25rem;"></div>
     </div>
 
     <!-- TAB PEDIDOS -->
@@ -212,9 +222,11 @@
                 <div class="form-group"><label>Promo (Kz)</label><input type="number" id="formPromo"></div>
             </div>
             <div class="form-row">
-                <div class="form-group"><label>Stock</label><input type="number" id="formStock"></div>
-                <div class="form-group"><label>Imagem (URL)</label><input type="text" id="formImage" placeholder="assets/1.png"></div>
+                <div class="form-group"><label>Stock</label><input type="number" id="formStock" min="0"></div>
+                <div class="form-group"><label>Imagem (caminho ou URL)</label><input type="text" id="formImage" placeholder="assets/catalogo/produtos/...svg"></div>
             </div>
+            <div class="form-group"><label>Ou carregar fotografia do produto</label><input type="file" id="formImageFile" accept="image/*"><small>Imagem carregada fica guardada neste navegador. Prefira imagens otimizadas.</small></div>
+            <img id="formImagePreview" alt="Pré-visualização da imagem" style="display:none;max-width:160px;max-height:120px;object-fit:contain;border:1px solid var(--border);border-radius:.6rem;margin:.5rem 0;">
             <div class="form-group"><label>Especificações</label><input type="text" id="formSpecs"></div>
             <div class="form-group"><label>Descrição</label><textarea id="formDescription" rows="3"></textarea></div>
         </div>
